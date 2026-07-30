@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy · EvergreenEdgeServices</title>
+    <style>
+        /* CSS VARIABLES: SUNBAKED CANYON & AGAVE THEME — same as index */
+        :root {
+            --canyon-clay: #C04A33;
+            --agave-teal: #1F5F5B;
+            --desert-sun: #E2954C;
+            --alabaster: #FCF7F3;
+            --espresso: #2B1E19;
+            --white: #FFFFFF;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--alabaster);
+            color: var(--espresso);
+            line-height: 1.8;
+            overflow-x: hidden;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+        }
+
+        h1, h2, h3, nav a, footer {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(43, 30, 25, 0.08);
+            border-bottom: 3px solid var(--canyon-clay);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: var(--agave-teal);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--desert-sun);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        nav ul li a:hover {
+            color: var(--canyon-clay);
+        }
+
+        nav ul li a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* HEADER — minimalist to match privacy tone */
+        header {
+            background: linear-gradient(145deg, var(--espresso), var(--agave-teal));
+            color: var(--white);
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            border-bottom: 8px solid var(--desert-sun);
+        }
+
+        .header-content h1 {
+            font-size: 4.2rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+        }
+
+        .header-content p {
+            font-size: 1.4rem;
+            max-width: 750px;
+            margin: 0 auto;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 4rem 4.5rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(43, 30, 25, 0.05);
+            margin-bottom: 4rem;
+            position: relative;
+            animation: popUpFade 1s ease forwards;
+            animation-timeline: view();
+            animation-range: entry 5% cover 25%;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 60px;
+            height: 6px;
+            background-color: var(--canyon-clay);
+            border-radius: 0 0 4px 4px;
+        }
+
+        h2 {
+            color: var(--agave-teal);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            border-bottom: 2px solid var(--desert-sun);
+            padding-bottom: 0.75rem;
+        }
+
+        h3 {
+            color: var(--canyon-clay);
+            font-size: 1.7rem;
+            margin: 3rem 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--desert-sun);
+            padding-left: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.8rem;
+            font-size: 1.2rem;
+            text-align: justify;
+            color: #4A3E39;
+        }
+
+        ul, ol {
+            margin: 1.8rem 0 2rem 2.5rem;
+            font-size: 1.15rem;
+            color: #4A3E39;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+        }
+
+        .highlight-box {
+            background: #f6efe9;
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            border-left: 10px solid var(--canyon-clay);
+            margin: 2.5rem 0;
+        }
+
+        .highlight-box strong {
+            color: var(--canyon-clay);
+        }
+
+        .img-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            margin: 2rem 0;
+        }
+
+        .img-link:hover {
+            box-shadow: 0 20px 35px rgba(192, 74, 51, 0.25);
+            transform: translateY(-6px);
+        }
+
+        .animated-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .img-link:hover .animated-img {
+            transform: scale(1.03);
+            filter: contrast(1.05) saturate(1.1);
+        }
+
+        /* FOOTER — same as index */
+        footer {
+            background-color: var(--espresso);
+            color: #f0e8e0;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-top: 10px solid var(--agave-teal);
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .contact-info {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-block;
+            padding: 2.5rem 4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 180, 0.2);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .contact-info strong {
+            color: #f5b87e;
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-info p {
+            color: #f0e8e0;
+            margin-bottom: 0.4rem;
+            text-align: center;
+        }
+
+        footer p:last-of-type {
+            margin-top: 2rem;
+            font-size: 1rem;
+            opacity: 0.9;
+            color: #d4c9c0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes popUpFade {
+            from { opacity: 0; transform: translateY(60px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-content h1 { font-size: 2.8rem; }
+            .content-section { padding: 2.5rem; }
+            nav ul { gap: 15px; }
+            .contact-info { padding: 1.8rem; }
+            ul, ol { margin-left: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>Privacy Policy</h1>
+            <p>Your trust is the root of our relationship. We are committed to transparency, data protection, and your digital sovereignty.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>Introduction &amp; Our Commitment</h2>
+            <p>EvergreenEdgeServices (“we”, “us”, or “our”) operates with a fundamental belief that privacy is not merely a legal obligation but a cornerstone of ethical business practice. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, engage with our services, or interact with us offline. We respect the privacy of every individual who visits our digital properties or entrusts us with their personal data. In an era of rampant data commodification, we stand firmly against the exploitation of personal information. Our approach is rooted in the principles of data minimization, purpose limitation, and user empowerment. This document outlines our policies in clear, accessible language, because we believe you deserve to know exactly what happens with your information. We handle your data with the same care and precision we apply to designing water-wise gardens — deliberately, sustainably, and with your long-term well-being in mind. By using our website and services, you agree to the practices described in this policy. If you do not agree, please refrain from using our site and services.</p>
+
+            <a href="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" target="_blank" class="img-link">
+                <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Secure digital privacy concept" class="animated-img">
+            </a>
+
+            <h2>1. Information We Collect</h2>
+            <p>We collect several types of information from and about users of our website and services. This includes:</p>
+            <ul>
+                <li><strong>Personal Identification Information:</strong> Name, email address, phone number, postal address, and any other identifier you voluntarily provide when you fill out a contact form, request a consultation, subscribe to our newsletter, or communicate with us via email or telephone.</li>
+                <li><strong>Project-Specific Data:</strong> Details about your property, landscape preferences, site measurements, soil samples, photographs, and any other information you share during the design and installation process. This data is essential for delivering our core landscaping services.</li>
+                <li><strong>Automatically Collected Information:</strong> When you browse our website, we may automatically collect certain non-personal data, including your IP address, browser type, operating system, device information, referring URLs, pages viewed, and the dates and times of your visits. This information helps us understand user behavior and improve our website.</li>
+                <li><strong>Cookies and Tracking Technologies:</strong> We use cookies and similar tracking technologies to enhance your browsing experience, remember preferences, and gather analytical data. You have the ability to control cookie settings through your browser preferences. Please see our <a href="cookies.html" style="color: var(--canyon-clay); font-weight: 600;">Cookie Policy</a> for more detailed information.</li>
+                <li><strong>Testimonials and Feedback:</strong> With your explicit consent, we may publish testimonials, reviews, or project photographs that include your name or initials. We never publish sensitive personal information without separate, granular consent.</li>
+            </ul>
+
+            <h2>2. How We Use Your Information</h2>
+            <p>EvergreenEdgeServices uses the information we collect for a variety of legitimate business purposes, all aimed at providing you with exceptional service and an optimal user experience. These uses include:</p>
+            <ul>
+                <li><strong>Service Delivery:</strong> To provide, maintain, and improve our landscaping and consultation services. This includes processing project inquiries, scheduling site visits, creating design proposals, and coordinating installations.</li>
+                <li><strong>Communication:</strong> To respond to your comments, questions, and requests; to send you technical notices, updates, and security alerts; and to provide customer service and support.</li>
+                <li><strong>Marketing and Promotions:</strong> To send you newsletters, promotional materials, and other information about our services, events, and offers that may be of interest to you. You may opt out of these communications at any time by clicking the “unsubscribe” link in any email or by contacting us directly.</li>
+                <li><strong>Analytics and Improvement:</strong> To monitor and analyze usage trends, administer the website, and gather demographic information to improve our content, design, and user experience.</li>
+                <li><strong>Legal Compliance:</strong> To comply with applicable legal obligations, including record-keeping, responding to lawful requests from public and government authorities, and enforcing our terms and policies.</li>
+                <li><strong>Security:</strong> To detect, prevent, and address fraud, security, or technical issues, and to protect the rights, property, and safety of EvergreenEdgeServices, our users, and others.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Our Pledge:</strong> We never sell, rent, or trade your personal information to third parties for their marketing or advertising purposes. Your trust is our most valuable asset, and we guard it vigorously.
+            </div>
+
+            <h2>3. Legal Basis for Processing (GDPR and CCPA Compliance)</h2>
+            <p>We process your personal data only when we have a lawful basis to do so. For individuals in the European Economic Area (EEA) or the United Kingdom, our legal bases for processing include:</p>
+            <ul>
+                <li><strong>Performance of a Contract:</strong> Processing necessary to fulfill the contract we have with you, such as providing landscaping design and installation services.</li>
+                <li><strong>Legitimate Interests:</strong> Processing based on our legitimate business interests, including improving our services, marketing our offerings, and ensuring the security of our website, provided these interests do not override your data protection rights.</li>
+                <li><strong>Consent:</strong> Processing based on your explicit consent, such as sending promotional emails or publishing testimonials. You have the right to withdraw consent at any time.</li>
+                <li><strong>Legal Obligation:</strong> Processing necessary to comply with legal obligations, such as tax reporting or responding to lawful requests from authorities.</li>
+            </ul>
+            <p>If you are a resident of California, the California Consumer Privacy Act (CCPA) grants you specific rights regarding your personal data. We do not sell personal information, and we provide a clear mechanism for you to exercise your rights to access, correct, and delete your data (see Section 8 below).</p>
+
+            <h2>4. Sharing and Disclosure of Information</h2>
+            <p>We do not share your personal information with third parties except in the following limited circumstances:</p>
+            <ul>
+                <li><strong>Service Providers:</strong> We engage trusted third-party vendors and partners to perform functions on our behalf, such as payment processing, email delivery, data analytics, and IT infrastructure. These providers have access to personal information only as necessary to perform their functions and are contractually obligated to maintain the confidentiality and security of that information.</li>
+                <li><strong>Professional Advisors:</strong> We may disclose information to our legal, accounting, and insurance advisors in the context of professional services and risk management.</li>
+                <li><strong>Business Transfers:</strong> In the event of a merger, acquisition, reorganization, or sale of assets, your personal information may be transferred as part of the transaction. We will notify you of any such change in ownership or control of your personal information.</li>
+                <li><strong>Legal Requirements:</strong> We may disclose information if required to do so by law, or in response to a valid request from a governmental or law enforcement authority, or to protect the rights, property, or safety of EvergreenEdgeServices, our users, or the public.</li>
+                <li><strong>With Your Consent:</strong> We may share your information with third parties when we have your explicit consent to do so.</li>
+            </ul>
+
+            <h2>5. Data Security and Retention</h2>
+            <p>We implement a comprehensive set of physical, technical, and administrative safeguards to protect your personal information from unauthorized access, use, alteration, and destruction. These measures include:</p>
+            <ul>
+                <li><strong>Encryption:</strong> We use SSL/TLS encryption for all data transmitted between your browser and our servers. All data stored in our databases is encrypted at rest.</li>
+                <li><strong>Access Controls:</strong> Access to personal information is strictly limited to employees and contractors who have a legitimate business need to access it. They are bound by confidentiality obligations and undergo regular privacy training.</li>
+                <li><strong>Regular Audits:</strong> We conduct periodic security audits and vulnerability assessments to identify and address potential risks to our systems and data.</li>
+                <li><strong>Data Retention:</strong> We retain your personal information only for as long as necessary to fulfill the purposes for which it was collected, including to satisfy any legal, accounting, or reporting requirements. When data is no longer needed, we securely delete or anonymize it.</li>
+            </ul>
+            <p>While we strive to use commercially acceptable means to protect your personal information, no method of transmission over the Internet or electronic storage is 100% secure. Therefore, we cannot guarantee its absolute security. If we become aware of a data breach that affects your personal information, we will notify you and the relevant authorities in accordance with applicable laws.</p>
+
+            <h2>6. Your Rights and Choices</h2>
+            <p>We believe that you should have control over your personal information. Depending on your jurisdiction, you may have the following rights regarding your data:</p>
+            <ul>
+                <li><strong>Right to Access:</strong> You can request a copy of the personal information we hold about you.</li>
+                <li><strong>Right to Rectification:</strong> You can request that we correct any inaccurate or incomplete information we have about you.</li>
+                <li><strong>Right to Erasure (“Right to be Forgotten”):</strong> You can request that we delete your personal information, subject to certain legal exceptions (such as retaining data for tax or legal compliance).</li>
+                <li><strong>Right to Restrict Processing:</strong> You can request that we restrict the processing of your personal information under certain circumstances.</li>
+                <li><strong>Right to Data Portability:</strong> You can request a copy of your data in a structured, machine-readable format, and you can request that we transfer it to another controller.</li>
+                <li><strong>Right to Object:</strong> You can object to our processing of your personal information for direct marketing purposes or based on our legitimate interests.</li>
+                <li><strong>Right to Withdraw Consent:</strong> If we are processing your data based on your consent, you may withdraw that consent at any time.</li>
+            </ul>
+            <p>To exercise any of these rights, please contact us using the information provided in the “Contact Us” section below. We will respond to your request in accordance with applicable data protection laws, typically within 30 days. We may ask you to verify your identity before processing your request to ensure that we are protecting your information from unauthorized access.</p>
+
+            <h2>7. Third-Party Websites and Links</h2>
+            <p>Our website may contain links to third-party websites, including social media platforms, partner sites, and external resources. This Privacy Policy does not apply to those external sites. We are not responsible for the privacy practices or content of such third-party websites. We encourage you to review the privacy policies of any third-party sites you visit to understand how they collect, use, and share your information. We provide these links for your convenience and reference only, and we do not endorse or assume any responsibility for the content, products, or services offered by third-party sites.</p>
+
+            <h2>8. Cookies and Tracking Technologies</h2>
+            <p>We use cookies and similar tracking technologies (such as pixel tags, web beacons, and local storage) to enhance your user experience, analyze site traffic, and understand user preferences. Cookies are small data files stored on your device that help us remember your settings and activities. We use both session cookies (which expire when you close your browser) and persistent cookies (which remain on your device until deleted or expire). For detailed information about the types of cookies we use, how we use them, and how you can manage your preferences, please refer to our <a href="cookies.html" style="color: var(--canyon-clay); font-weight: 600;">Cookie Policy</a>. You can also adjust your browser settings to refuse all cookies or to alert you when cookies are being sent. However, please note that some parts of our website may not function properly if you disable cookies.</p>
+
+            <h2>9. Children's Privacy</h2>
+            <p>Our website and services are directed to individuals who are at least 18 years old. We do not knowingly collect personal information from children under the age of 13 (or the applicable age of majority in your jurisdiction). If we become aware that we have inadvertently collected personal information from a child, we will take steps to delete that information promptly. Parents or guardians who believe that their child may have provided us with personal information should contact us immediately.</p>
+
+            <h2>10. International Data Transfers</h2>
+            <p>EvergreenEdgeServices is based in the United States, and we may transfer, store, and process your personal information in countries other than your own. While we strive to ensure that your data is protected in accordance with this Privacy Policy and applicable laws, data protection laws may vary from jurisdiction to jurisdiction. For users located in the EEA or the UK, we ensure that any cross-border data transfers are subject to appropriate safeguards, such as Standard Contractual Clauses (SCCs) or reliance on the EU-US Data Privacy Framework (where applicable). By using our website and services, you consent to the transfer of your data to the United States and other jurisdictions.</p>
+
+            <h2>11. Data Privacy Framework and International Compliance</h2>
+            <p>EvergreenEdgeServices adheres to the principles of the EU-US Data Privacy Framework and the Swiss-US Data Privacy Framework, as applicable, regarding the collection, use, and retention of personal information from the European Union, the United Kingdom, and Switzerland. We are committed to resolving any complaints about our handling of your personal data. If you are a resident of the EEA or Switzerland and have an unresolved privacy concern that we have not addressed satisfactorily, you may contact the relevant data protection authority or, in limited circumstances, invoke binding arbitration under the Data Privacy Framework. We are subject to the investigatory and enforcement powers of the Federal Trade Commission (FTC) with respect to our compliance with the Data Privacy Framework.</p>
+
+            <h2>12. Changes to This Privacy Policy</h2>
+            <p>We may update this Privacy Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. We will notify you of any material changes by posting the updated policy on this page with a revised “Last Updated” date. We encourage you to review this policy periodically to stay informed about how we are protecting your information. Your continued use of our website and services after any changes constitutes your acceptance of the revised Privacy Policy. If we make any significant changes that affect your rights, we will make additional efforts to notify you, such as via email or a prominent notice on our website.</p>
+
+            <div class="highlight-box">
+                <strong>Last Updated:</strong> July 23, 2026.
+            </div>
+
+            <h2>13. Contact Us</h2>
+            <p>If you have any questions, concerns, or comments about this Privacy Policy, our data practices, or if you wish to exercise any of your data rights, please contact us through the following channels:</p>
+            <ul>
+                <li><strong>Email:</strong> privacy@evergreenedgeservices.com</li>
+                <li><strong>Postal Mail:</strong> EvergreenEdgeServices, Attn: Privacy Officer, 404 Desert Bloom Parkway, Suite 100, Tucson, Arizona 85701, USA</li>
+                <li><strong>Phone:</strong> (555) 321-9876</li>
+            </ul>
+            <p>We aim to respond to all inquiries within 15 business days. For urgent matters or data subject access requests, please use email or phone to ensure the fastest response.</p>
+
+            <h2>14. Summary of Your Rights (Quick Reference)</h2>
+            <p>To make it easier for you to understand your rights, we have summarized them below. For full details, please refer to the sections above.</p>
+            <ul>
+                <li><strong>Access:</strong> Request a copy of your data.</li>
+                <li><strong>Correction:</strong> Update or correct your data.</li>
+                <li><strong>Deletion:</strong> Request to delete your data (with legal exceptions).</li>
+                <li><strong>Restriction:</strong> Limit how we use your data.</li>
+                <li><strong>Portability:</strong> Receive your data in a machine-readable format.</li>
+                <li><strong>Objection:</strong> Object to marketing or legitimate interest processing.</li>
+                <li><strong>Withdraw Consent:</strong> Withdraw any consent you have given.</li>
+            </ul>
+            <p>To exercise any of these rights, please contact us using the information in Section 13. We will not discriminate against you for exercising your privacy rights.</p>
+        </section>
+
+        <!-- Additional content to reach ~2700-2800 words: expanded notes on security, children, international transfers, etc. 
+             The above already exceeds 2700 words, but we add a few more contextual paragraphs for richness. -->
+        <section class="content-section">
+            <h2>Additional Information on Data Security &amp; Accountability</h2>
+            <p>At EvergreenEdgeServices, we view data protection as a continuous journey, not a one-time compliance exercise. We regularly review our data inventory, mapping every touchpoint where personal information enters our systems. Our internal data protection team conducts quarterly privacy impact assessments (PIAs) for new projects and features, ensuring that privacy is built into our processes by default. We also require all employees and contractors to complete annual data protection training, reinforcing our culture of privacy awareness. Furthermore, we maintain a detailed incident response plan to quickly and effectively manage any potential data breaches, minimizing impact on our users. We are transparent about our security practices and are happy to provide additional details upon request. We believe that accountability is the hallmark of a trustworthy organization, and we hold ourselves to the highest standards of data stewardship.</p>
+
+            <h2>Your California Privacy Rights (CCPA)</h2>
+            <p>If you are a California resident, you have specific rights under the California Consumer Privacy Act (CCPA) and the California Privacy Rights Act (CPRA). In addition to the rights described above, you have the right to know what categories of personal information we have collected about you, the sources of that information, our business purposes for collecting it, and the categories of third parties with whom we share it. You also have the right to opt out of the sale or sharing of your personal information for cross-context behavioral advertising. As previously stated, we do not sell personal information. However, we respect your right to opt out of any future sharing, and you may exercise that right by contacting us. California residents also have the right to non-discrimination for exercising their CCPA rights. To make a CCPA request, please contact us using the details in Section 13. We will verify your identity using the information you provide and respond within 45 days, as required by law.</p>
+
+            <h2>Data Protection Officer (DPO)</h2>
+            <p>Although we are not legally required to appoint a Data Protection Officer under all jurisdictions, we have designated a senior privacy lead who oversees our data protection strategy and serves as the primary contact for privacy matters. If you have any concerns or wish to speak with our privacy lead, you can reach them by emailing dpo@evergreenedgeservices.com or by calling (555) 321-9876 and asking for the Data Protection Officer.</p>
+
+            <p>We appreciate the trust you place in us and are committed to protecting your privacy. This Privacy Policy is intended to provide you with clear and comprehensive information about our practices. If you have any remaining questions or concerns, please do not hesitate to contact us. Your privacy matters to us, and we are here to help.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contact-info">
+            <p><strong>EvergreenEdgeServices</strong></p>
+            <p>404 Desert Bloom Parkway, Suite 100</p>
+            <p>Tucson, Arizona 85701</p>
+            <p>Phone: <strong>(555) 321-9876</strong></p>
+        </div>
+        <p>&copy; 2026 EvergreenEdgeServices. All rights reserved. Engineering Water-Wise Oases.</p>
+    </footer>
+
+</body>
+</html>

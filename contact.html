@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us · EvergreenEdgeServices</title>
+    <style>
+        /* CSS VARIABLES: SUNBAKED CANYON & AGAVE THEME */
+        :root {
+            --canyon-clay: #C04A33;
+            --agave-teal: #1F5F5B;
+            --desert-sun: #E2954C;
+            --alabaster: #FCF7F3;
+            --espresso: #2B1E19;
+            --white: #FFFFFF;
+            --dark-text: #1a1412;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--alabaster);
+            color: var(--dark-text);
+            line-height: 1.9;
+            overflow-x: hidden;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            font-size: 18px;
+        }
+
+        h1, h2, h3, h4, nav a, footer {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(43, 30, 25, 0.08);
+            border-bottom: 3px solid var(--canyon-clay);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: var(--agave-teal);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--desert-sun);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        nav ul li a:hover {
+            color: var(--canyon-clay);
+        }
+
+        nav ul li a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(145deg, #2d4a45, var(--agave-teal));
+            color: var(--white);
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            border-bottom: 8px solid var(--desert-sun);
+        }
+
+        .header-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content p {
+            font-size: 1.5rem;
+            max-width: 750px;
+            margin: 0 auto;
+            font-style: italic;
+            opacity: 0.95;
+            color: #f5ede7;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 4rem 4.5rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(43, 30, 25, 0.05);
+            margin-bottom: 4rem;
+            position: relative;
+            animation: popUpFade 1s ease forwards;
+            animation-timeline: view();
+            animation-range: entry 5% cover 25%;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 60px;
+            height: 6px;
+            background-color: var(--canyon-clay);
+            border-radius: 0 0 4px 4px;
+        }
+
+        h2 {
+            color: var(--agave-teal);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            border-bottom: 2px solid var(--desert-sun);
+            padding-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            color: var(--canyon-clay);
+            font-size: 1.8rem;
+            margin: 3rem 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--desert-sun);
+            padding-left: 1rem;
+            font-weight: 700;
+        }
+
+        h4 {
+            color: var(--agave-teal);
+            font-size: 1.4rem;
+            margin: 2rem 0 0.8rem 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 1.8rem;
+            font-size: 1.2rem;
+            text-align: justify;
+            color: var(--dark-text);
+            line-height: 1.9;
+        }
+
+        ul, ol {
+            margin: 1.8rem 0 2rem 2.5rem;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+            line-height: 1.9;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--dark-text);
+        }
+
+        li strong {
+            color: var(--agave-teal);
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: #f6efe9;
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            border-left: 10px solid var(--canyon-clay);
+            margin: 2.5rem 0;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+        }
+
+        .highlight-box strong {
+            color: var(--canyon-clay);
+            font-weight: 800;
+        }
+
+        .highlight-box p {
+            color: var(--dark-text);
+            margin-bottom: 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .contact-card {
+            background: #f9f5f0;
+            padding: 2rem 2rem 2.5rem;
+            border-radius: 16px;
+            border-top: 6px solid var(--canyon-clay);
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(192, 74, 51, 0.15);
+            background: #fcf8f5;
+        }
+
+        .contact-card .icon {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .contact-card h4 {
+            color: var(--canyon-clay);
+            font-size: 1.3rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--desert-sun);
+            padding-bottom: 0.5rem;
+        }
+
+        .contact-card p {
+            font-size: 1.05rem;
+            margin-bottom: 0.3rem;
+            text-align: center;
+        }
+
+        .contact-card a {
+            color: var(--agave-teal);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--canyon-clay);
+        }
+
+        /* MAP CONTAINER */
+        .map-container {
+            margin: 3rem 0;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            border: 3px solid var(--desert-sun);
+            position: relative;
+            width: 100%;
+            height: 0;
+            padding-bottom: 56.25%; /* 16:9 aspect ratio */
+        }
+
+        .map-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .img-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            margin: 2rem 0;
+        }
+
+        .img-link:hover {
+            box-shadow: 0 20px 35px rgba(192, 74, 51, 0.25);
+            transform: translateY(-6px);
+        }
+
+        .animated-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .img-link:hover .animated-img {
+            transform: scale(1.03);
+            filter: contrast(1.05) saturate(1.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--espresso);
+            color: #f0e8e0;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-top: 10px solid var(--agave-teal);
+            font-size: 1.2rem;
+            line-height: 1.9;
+        }
+
+        .contact-info {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-block;
+            padding: 2.5rem 4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 180, 0.2);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .contact-info strong {
+            color: #f5b87e;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-info p {
+            color: #f0e8e0;
+            margin-bottom: 0.4rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        footer p:last-of-type {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: #d4c9c0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes popUpFade {
+            from { opacity: 0; transform: translateY(60px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-content h1 { font-size: 2.8rem; }
+            .content-section { padding: 2.5rem; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.95rem; }
+            .contact-info { padding: 1.8rem; }
+            ul, ol { margin-left: 1.5rem; }
+            body { font-size: 16px; }
+            p { font-size: 1.05rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.5rem; }
+            .contact-grid { grid-template-columns: 1fr; }
+            .map-container { padding-bottom: 75%; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>Contact Us</h1>
+            <p>We'd love to hear from you. Reach out to discuss your project, ask questions, or schedule a consultation.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>Get in Touch with EvergreenEdgeServices</h2>
+            <p>At EvergreenEdgeServices, we believe that every great landscape begins with a conversation. Whether you're dreaming of a complete garden transformation, need expert advice on water-wise planting, or want to schedule a maintenance visit, our team is here to help. We pride ourselves on responsive, personalized service and a genuine passion for sustainable landscaping. Your vision is our inspiration, and we're committed to bringing it to life with creativity, expertise, and environmental responsibility.</p>
+
+            <p>We encourage you to reach out through any of the channels listed below. Our team is available Monday through Friday, 8:00 AM to 6:00 PM, and we respond to all inquiries within one business day. For urgent matters or to schedule a site visit, please call us directly. We look forward to connecting with you and discussing how we can create a beautiful, water-wise landscape that you'll enjoy for years to come.</p>
+
+            <!-- Contact Information Cards -->
+            <div class="contact-grid">
+                <div class="contact-card">
+                    <span class="icon">📍</span>
+                    <h4>Visit Our Office</h4>
+                    <p>404 Desert Bloom Parkway, Suite 100</p>
+                    <p>Tucson, Arizona 85701</p>
+                    <p><a href="https://www.google.com/maps/dir/?api=1&destination=404+Desert+Bloom+Parkway+Suite+100+Tucson+AZ+85701" target="_blank">Get Directions →</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <span class="icon">📞</span>
+                    <h4>Call Us</h4>
+                    <p><strong>Phone:</strong> <a href="tel:+15553219876">(555) 321-9876</a></p>
+                    <p><strong>Hours:</strong> Mon–Fri, 8:00 AM – 6:00 PM</p>
+                    <p><a href="tel:+15553219876">Call Now →</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <span class="icon">✉️</span>
+                    <h4>Email Us</h4>
+                    <p><strong>General Inquiries:</strong><br><a href="mailto:info@evergreenedgeservices.com">info@evergreenedgeservices.com</a></p>
+                    <p><strong>Support:</strong><br><a href="mailto:support@evergreenedgeservices.com">support@evergreenedgeservices.com</a></p>
+                    <p><a href="mailto:info@evergreenedgeservices.com">Send Email →</a></p>
+                </div>
+
+                <div class="contact-card">
+                    <span class="icon">💬</span>
+                    <h4>Follow Us</h4>
+                    <p>Stay connected on social media for inspiration, tips, and updates.</p>
+                    <p style="font-size: 1.5rem; letter-spacing: 8px;">
+                        <a href="#" style="text-decoration:none;">📘</a>
+                        <a href="#" style="text-decoration:none;">📸</a>
+                        <a href="#" style="text-decoration:none;">🐦</a>
+                        <a href="#" style="text-decoration:none;">📌</a>
+                    </p>
+                </div>
+            </div>
+
+            <h3>Our Location</h3>
+            <p>We are conveniently located in the heart of Tucson, Arizona, at the intersection of Desert Bloom Parkway and Cactus Flower Drive. Our office is easily accessible from major highways and offers ample parking for visitors. We serve clients throughout the greater Tucson metropolitan area, including Oro Valley, Marana, Sahuarita, and surrounding communities. For out-of-area projects, we also offer virtual consultations and remote design services.</p>
+
+            <!-- Interactive Map -->
+            <div class="map-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2736.563718565912!2d-110.96815968426626!3d32.27886197909892!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x86d6733d6b75d5b1%3A0x3e8c1f5a2b9c7d3f!2s404%20Desert%20Bloom%20Pkwy%20Suite%20100%2C%20Tucson%2C%20AZ%2085701!5e0!3m2!1sen!2sus!4v1690123456789!5m2!1sen!2sus" 
+                    allowfullscreen 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade"
+                    title="EvergreenEdgeServices Location Map">
+                </iframe>
+            </div>
+
+            <h3>How to Reach Us</h3>
+            <p>We're here to make it easy for you to connect with us. Whether you prefer to call, email, or visit in person, we're ready to assist you with your landscaping needs. Here are a few tips to help you get started:</p>
+            <ul>
+                <li><strong>Schedule a Consultation:</strong> To book a site visit or design consultation, please call our office or send an email to <a href="mailto:info@evergreenedgeservices.com" style="color: var(--canyon-clay); font-weight: 600;">info@evergreenedgeservices.com</a>. We'll work with you to find a convenient time for an on-site assessment or virtual meeting.</li>
+                <li><strong>Request a Quote:</strong> For a no-obligation estimate, please provide us with as much detail as possible about your project, including the size of your property, your design preferences, and any specific challenges or goals. You can fill out our online contact form or email us directly.</li>
+                <li><strong>Support and Maintenance:</strong> If you're an existing client in need of maintenance services, repairs, or seasonal care, please contact our support team at <a href="mailto:support@evergreenedgeservices.com" style="color: var(--canyon-clay); font-weight: 600;">support@evergreenedgeservices.com</a> or call (555) 321-9876. We're committed to providing prompt and reliable service to keep your landscape looking its best.</li>
+                <li><strong>Media and Partnerships:</strong> For media inquiries, partnership opportunities, or speaking engagements, please reach out to our communications team at <a href="mailto:media@evergreenedgeservices.com" style="color: var(--canyon-clay); font-weight: 600;">media@evergreenedgeservices.com</a>.</li>
+            </ul>
+
+            <h3>Frequently Asked Questions</h3>
+            <p>Before you reach out, you may find the answers to some common questions below. If you don't see what you're looking for, please don't hesitate to contact us directly — we're happy to help!</p>
+            <ul>
+                <li><strong>Q: What areas do you serve?</strong><br>A: We primarily serve the greater Tucson, Arizona area, including Oro Valley, Marana, Sahuarita, and Vail. However, we are also available for select out-of-area projects and virtual consultations. Contact us to discuss your specific location.</li>
+                <li><strong>Q: Do you offer free consultations?</strong><br>A: Yes, we offer complimentary initial consultations for all potential clients. During this meeting, we'll discuss your vision, assess your property, and provide an overview of our process and preliminary cost estimates.</li>
+                <li><strong>Q: How long does a typical project take?</strong><br>A: Project timelines vary depending on the scope and complexity of the work. A small residential garden may take 2-4 weeks, while larger, more complex projects can take several months. We provide a detailed timeline during the planning phase.</li>
+                <li><strong>Q: Do you work with homeowners' associations (HOAs)?</strong><br>A: Absolutely. We have extensive experience navigating HOA guidelines and can assist with the preparation and submission of all necessary documentation to ensure your project meets HOA requirements.</li>
+                <li><strong>Q: Are your plants and materials sustainably sourced?</strong><br>A: Yes. We prioritize working with local nurseries and suppliers that share our commitment to sustainability. We also use recycled and locally sourced materials for hardscaping wherever possible.</li>
+                <li><strong>Q: Do you offer financing options?</strong><br>A: We offer flexible payment plans and can discuss financing options for larger projects. Please contact us to learn more about available options.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Ready to Transform Your Landscape?</strong>
+                <p>Contact EvergreenEdgeServices today to schedule your free consultation. Let's work together to create a water-wise garden that is as beautiful as it is sustainable. We look forward to hearing from you!</p>
+            </div>
+
+            <h3>Our Commitment to You</h3>
+            <p>At EvergreenEdgeServices, we're more than just a landscaping company — we're your partners in creating sustainable, beautiful outdoor environments. We're committed to:</p>
+            <ul>
+                <li><strong>Excellence:</strong> We strive for the highest quality in every project, from design to installation to ongoing care.</li>
+                <li><strong>Sustainability:</strong> We prioritize environmentally responsible practices and materials that benefit both your property and the planet.</li>
+                <li><strong>Transparency:</strong> We provide clear, detailed estimates and open communication throughout every stage of your project.</li>
+                <li><strong>Client Satisfaction:</strong> Your happiness is our ultimate goal. We work tirelessly to exceed your expectations and create landscapes you'll love.</li>
+            </ul>
+            <p>Thank you for considering EvergreenEdgeServices for your landscaping needs. We look forward to building a lasting relationship with you and helping you create a garden that brings joy, beauty, and sustainability to your life.</p>
+
+            <p><strong>We can't wait to hear from you!</strong></p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contact-info">
+            <p><strong>EvergreenEdgeServices</strong></p>
+            <p>404 Desert Bloom Parkway, Suite 100</p>
+            <p>Tucson, Arizona 85701</p>
+            <p>Phone: <strong>(555) 321-9876</strong></p>
+        </div>
+        <p>&copy; 2026 EvergreenEdgeServices. All rights reserved. Engineering Water-Wise Oases.</p>
+    </footer>
+
+</body>
+</html>

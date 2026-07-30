@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cookie Policy · EvergreenEdgeServices</title>
+    <style>
+        /* CSS VARIABLES: SUNBAKED CANYON & AGAVE THEME */
+        :root {
+            --canyon-clay: #C04A33;
+            --agave-teal: #1F5F5B;
+            --desert-sun: #E2954C;
+            --alabaster: #FCF7F3;
+            --espresso: #2B1E19;
+            --white: #FFFFFF;
+            --dark-text: #1a1412;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--alabaster);
+            color: var(--dark-text);
+            line-height: 1.9;
+            overflow-x: hidden;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            font-size: 18px;
+        }
+
+        h1, h2, h3, h4, nav a, footer {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(43, 30, 25, 0.08);
+            border-bottom: 3px solid var(--canyon-clay);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: var(--agave-teal);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--desert-sun);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        nav ul li a:hover {
+            color: var(--canyon-clay);
+        }
+
+        nav ul li a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(145deg, #1f4a44, var(--agave-teal));
+            color: var(--white);
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            border-bottom: 8px solid var(--desert-sun);
+        }
+
+        .header-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content p {
+            font-size: 1.5rem;
+            max-width: 750px;
+            margin: 0 auto;
+            font-style: italic;
+            opacity: 0.95;
+            color: #f5ede7;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 4rem 4.5rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(43, 30, 25, 0.05);
+            margin-bottom: 4rem;
+            position: relative;
+            animation: popUpFade 1s ease forwards;
+            animation-timeline: view();
+            animation-range: entry 5% cover 25%;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 60px;
+            height: 6px;
+            background-color: var(--canyon-clay);
+            border-radius: 0 0 4px 4px;
+        }
+
+        h2 {
+            color: var(--agave-teal);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            border-bottom: 2px solid var(--desert-sun);
+            padding-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            color: var(--canyon-clay);
+            font-size: 1.8rem;
+            margin: 3rem 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--desert-sun);
+            padding-left: 1rem;
+            font-weight: 700;
+        }
+
+        h4 {
+            color: var(--agave-teal);
+            font-size: 1.4rem;
+            margin: 2rem 0 0.8rem 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 1.8rem;
+            font-size: 1.2rem;
+            text-align: justify;
+            color: var(--dark-text);
+            line-height: 1.9;
+        }
+
+        ul, ol {
+            margin: 1.8rem 0 2rem 2.5rem;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+            line-height: 1.9;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--dark-text);
+        }
+
+        li strong {
+            color: var(--agave-teal);
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: #f6efe9;
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            border-left: 10px solid var(--canyon-clay);
+            margin: 2.5rem 0;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+        }
+
+        .highlight-box strong {
+            color: var(--canyon-clay);
+            font-weight: 800;
+        }
+
+        .highlight-box p {
+            color: var(--dark-text);
+            margin-bottom: 0;
+        }
+
+        .img-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            margin: 2rem 0;
+        }
+
+        .img-link:hover {
+            box-shadow: 0 20px 35px rgba(192, 74, 51, 0.25);
+            transform: translateY(-6px);
+        }
+
+        .animated-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .img-link:hover .animated-img {
+            transform: scale(1.03);
+            filter: contrast(1.05) saturate(1.1);
+        }
+
+        /* COOKIE CONSENT DIALOGUE BOX */
+        .cookie-consent {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--espresso);
+            color: #f0e8e0;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.4);
+            z-index: 9999;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            border-top: 4px solid var(--desert-sun);
+            transform: translateY(0);
+            transition: transform 0.5s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        .cookie-consent.hidden {
+            transform: translateY(100%);
+        }
+
+        .cookie-consent-content {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .cookie-consent-content p {
+            font-size: 1.05rem;
+            margin-bottom: 0;
+            color: #f0e8e0;
+            text-align: left;
+        }
+
+        .cookie-consent-content a {
+            color: var(--desert-sun);
+            text-decoration: underline;
+            font-weight: 600;
+        }
+
+        .cookie-consent-content a:hover {
+            color: #f5b87e;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .cookie-btn {
+            padding: 0.7rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cookie-btn-accept {
+            background: var(--canyon-clay);
+            color: var(--white);
+        }
+
+        .cookie-btn-accept:hover {
+            background: #a83d2a;
+            transform: scale(1.03);
+            box-shadow: 0 4px 15px rgba(192, 74, 51, 0.4);
+        }
+
+        .cookie-btn-decline {
+            background: transparent;
+            color: #d4c9c0;
+            border: 2px solid #d4c9c0;
+        }
+
+        .cookie-btn-decline:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: var(--white);
+            color: var(--white);
+            transform: scale(1.03);
+        }
+
+        .cookie-btn-settings {
+            background: var(--agave-teal);
+            color: var(--white);
+        }
+
+        .cookie-btn-settings:hover {
+            background: #164a46;
+            transform: scale(1.03);
+            box-shadow: 0 4px 15px rgba(31, 95, 91, 0.4);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--espresso);
+            color: #f0e8e0;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-top: 10px solid var(--agave-teal);
+            font-size: 1.2rem;
+            line-height: 1.9;
+            margin-bottom: 80px;
+        }
+
+        .contact-info {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-block;
+            padding: 2.5rem 4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 180, 0.2);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .contact-info strong {
+            color: #f5b87e;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-info p {
+            color: #f0e8e0;
+            margin-bottom: 0.4rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        footer p:last-of-type {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: #d4c9c0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes popUpFade {
+            from { opacity: 0; transform: translateY(60px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-content h1 { font-size: 2.8rem; }
+            .content-section { padding: 2.5rem; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.95rem; }
+            .contact-info { padding: 1.8rem; }
+            ul, ol { margin-left: 1.5rem; }
+            body { font-size: 16px; }
+            p { font-size: 1.05rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.5rem; }
+            .cookie-consent {
+                flex-direction: column;
+                text-align: center;
+                padding: 1.2rem;
+            }
+            .cookie-consent-content p {
+                text-align: center;
+            }
+            .cookie-buttons {
+                justify-content: center;
+            }
+            .cookie-btn {
+                padding: 0.6rem 1.5rem;
+                font-size: 0.9rem;
+            }
+            footer {
+                margin-bottom: 140px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cookie-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .cookie-btn {
+                width: 100%;
+                text-align: center;
+            }
+            footer {
+                margin-bottom: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>Cookie Policy</h1>
+            <p>Understanding how we use cookies to enhance your browsing experience and protect your privacy.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>Introduction to Our Cookie Policy</h2>
+            <p>Welcome to EvergreenEdgeServices. This Cookie Policy ("Policy") explains how we use cookies and similar tracking technologies on our website (the "Site"). It is designed to provide you with clear and comprehensive information about what cookies are, how we use them, and how you can manage your preferences. By using our Site, you consent to the use of cookies in accordance with this Policy, unless you have set your browser to reject them or have used the cookie consent dialogue box provided at the bottom of this page. We are committed to transparency and ensuring that you have full control over your data. This Policy is part of our broader commitment to privacy and data protection, which is also detailed in our <a href="privacy.html" style="color: var(--canyon-clay); font-weight: 600;">Privacy Policy</a>. We encourage you to read this Policy carefully and to reach out to us if you have any questions or concerns.</p>
+
+            <a href="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" target="_blank" class="img-link">
+                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Cookies and data privacy concept" class="animated-img">
+            </a>
+
+            <h2>1. What Are Cookies?</h2>
+            <p>Cookies are small text files that are placed on your computer, smartphone, or other device when you visit a website. They are widely used to make websites work more efficiently, enhance user experience, and provide valuable analytics and information to website operators. Cookies can be "persistent" or "session" based. Persistent cookies remain on your device for a set period of time or until you delete them, while session cookies are deleted automatically when you close your browser. Cookies can also be categorized as "first-party" (set by the website you are visiting) or "third-party" (set by a domain other than the one you are visiting, typically for advertising or analytics purposes). Cookies do not typically contain personally identifiable information, but they can be used in combination with other data to help us understand your preferences and tailor your experience on our Site.</p>
+
+            <h2>2. How We Use Cookies</h2>
+            <p>At EvergreenEdgeServices, we use cookies for a variety of purposes, all aimed at improving your experience on our Site and ensuring that we deliver the best possible service. Our use of cookies falls into the following categories:</p>
+            <ul>
+                <li><strong>Essential/Necessary Cookies:</strong> These cookies are essential for the basic functionality of our Site. They enable core features such as security, network management, and accessibility. Without these cookies, our Site may not function properly, and you may not be able to access certain areas or features.</li>
+                <li><strong>Performance and Analytics Cookies:</strong> These cookies help us understand how visitors interact with our Site by collecting and reporting information anonymously. They allow us to count visits, identify traffic sources, and measure the effectiveness of our content. This information helps us improve the performance of our Site and make it more user-friendly. We use tools such as Google Analytics to collect this data.</li>
+                <li><strong>Functionality Cookies:</strong> These cookies enable our Site to remember choices you make and provide enhanced, personalized features. For example, they may remember your language preferences, your region, or your cookie preferences. They are used to create a more seamless and customized experience for you.</li>
+                <li><strong>Targeting/Advertising Cookies:</strong> We may use cookies to deliver relevant advertisements to you, both on our Site and on third-party platforms. These cookies track your browsing habits and may be used to build a profile of your interests. We use this information to show you ads that are more relevant to you and to limit the number of times you see an ad. We also use these cookies to measure the effectiveness of our advertising campaigns.</li>
+            </ul>
+            <p>We do not use cookies to collect sensitive personal information, such as financial or health data, without your explicit consent. We also do not sell or share your personal information obtained through cookies with third parties for their own marketing purposes, except as described in our Privacy Policy.</p>
+
+            <h2>3. Types of Cookies We Use</h2>
+            <p>Below is a detailed list of the specific cookies we use on our Site, their purpose, and their duration:</p>
+            <ul>
+                <li><strong>Cookie Name:</strong> _ga (Google Analytics)<br><strong>Purpose:</strong> Used to distinguish unique users and track session data.<br><strong>Duration:</strong> 2 years</li>
+                <li><strong>Cookie Name:</strong> _gid (Google Analytics)<br><strong>Purpose:</strong> Used to store and track user behavior and interactions.<br><strong>Duration:</strong> 24 hours</li>
+                <li><strong>Cookie Name:</strong> _gat (Google Analytics)<br><strong>Purpose:</strong> Used to throttle request rates and manage analytics data collection.<br><strong>Duration:</strong> 1 minute</li>
+                <li><strong>Cookie Name:</strong> cookie_consent<br><strong>Purpose:</strong> Used to store your cookie consent preferences.<br><strong>Duration:</strong> 1 year</li>
+                <li><strong>Cookie Name:</strong> session_id<br><strong>Purpose:</strong> Used to maintain user session state and enable core site functionality.<br><strong>Duration:</strong> Session</li>
+                <li><strong>Cookie Name:</strong> lang_preference<br><strong>Purpose:</strong> Used to remember your language and regional preferences.<br><strong>Duration:</strong> 1 year</li>
+                <li><strong>Cookie Name:</strong> remember_me<br><strong>Purpose:</strong> Used to remember your login credentials for a more convenient experience.<br><strong>Duration:</strong> 30 days</li>
+                <li><strong>Cookie Name:</strong> _fbp (Facebook Pixel)<br><strong>Purpose:</strong> Used to deliver relevant advertisements and measure ad effectiveness.<br><strong>Duration:</strong> 3 months</li>
+            </ul>
+            <p>Please note that we may update this list from time to time as we add new features or services. We encourage you to review this Policy periodically to stay informed of any changes.</p>
+
+            <h2>4. Third-Party Cookies</h2>
+            <p>In addition to the cookies we set ourselves, we also allow third-party service providers to set cookies on our Site. These third parties include analytics providers (such as Google Analytics), advertising partners (such as Facebook), and social media platforms. These cookies are used to provide us with insights into user behavior, to deliver targeted advertising, and to enable social sharing features. We do not control these third-party cookies, and they are subject to the privacy policies of the respective providers. We recommend that you review the privacy policies of these third parties to understand how they use your data. Some of the third-party services we use include:</p>
+            <ul>
+                <li><strong>Google Analytics:</strong> Provides us with website usage statistics and analytics.</li>
+                <li><strong>Facebook Pixel:</strong> Helps us measure the effectiveness of our advertising campaigns and deliver relevant ads.</li>
+                <li><strong>Twitter/X:</strong> Enables social sharing and interaction features.</li>
+                <li><strong>LinkedIn:</strong> Provides professional networking and sharing functionalities.</li>
+                <li><strong>YouTube:</strong> Allows us to embed video content and track video engagement.</li>
+            </ul>
+            <p>We do not have control over the data collection practices of these third parties, and we disclaim any liability for their activities. We encourage you to manage your cookie preferences directly with these providers if you have concerns.</p>
+
+            <div class="highlight-box">
+                <strong>Your Control Matters:</strong> You have the right to accept or decline cookies at any time. You can manage your preferences using the cookie consent dialogue box at the bottom of this page or through your browser settings. We respect your privacy and are committed to providing you with meaningful choices.
+            </div>
+
+            <h2>5. Managing Your Cookie Preferences</h2>
+            <p>We believe that you should have full control over your privacy and online experience. That is why we provide you with multiple ways to manage your cookie preferences:</p>
+            <ul>
+                <li><strong>Cookie Consent Dialogue Box:</strong> When you first visit our Site, you will see a cookie consent dialogue box at the bottom of the page. You can use this box to accept all cookies, decline non-essential cookies, or customize your preferences. Your choice will be saved for future visits. If you wish to change your preferences at any time, you can use the same dialogue box or clear your cookies and revisit the page.</li>
+                <li><strong>Browser Settings:</strong> Most web browsers allow you to control cookies through their settings. You can typically find these settings in the "Options," "Preferences," or "Settings" menu of your browser. You can choose to block all cookies, delete existing cookies, or set your browser to alert you when a cookie is being placed. Please note that blocking all cookies may affect the functionality of our Site, and some features may not work as intended.</li>
+                <li><strong>Third-Party Opt-Out Tools:</strong> Some third-party providers offer their own opt-out tools. For example, you can opt out of Google Analytics tracking by installing the Google Analytics Opt-out Browser Add-on. You can also adjust your advertising preferences on platforms like Facebook, Twitter, and LinkedIn.</li>
+            </ul>
+            <p>We encourage you to review your cookie preferences regularly to ensure they align with your privacy expectations. If you have any questions or need assistance managing your preferences, please contact us using the information provided at the end of this Policy.</p>
+
+            <h2>6. Changes to This Cookie Policy</h2>
+            <p>We may update this Cookie Policy from time to time to reflect changes in our practices, technology, legal requirements, or other factors. We will notify you of any material changes by posting the updated policy on this page with a revised "Last Updated" date. We encourage you to review this Policy periodically to stay informed about how we are using cookies and protecting your data. Your continued use of our Site after any changes constitutes your acceptance of the revised Cookie Policy. If we make any significant changes that affect your rights, we will make additional efforts to notify you, such as via email or a prominent notice on our Site.</p>
+
+            <h2>7. Contact Us</h2>
+            <p>If you have any questions, concerns, or comments about this Cookie Policy, our data practices, or if you wish to exercise any of your data rights, please contact us through the following channels:</p>
+            <ul>
+                <li><strong>Email:</strong> privacy@evergreenedgeservices.com</li>
+                <li><strong>Postal Mail:</strong> EvergreenEdgeServices, Attn: Privacy Officer, 404 Desert Bloom Parkway, Suite 100, Tucson, Arizona 85701, USA</li>
+                <li><strong>Phone:</strong> (555) 321-9876</li>
+            </ul>
+            <p>We aim to respond to all inquiries within 15 business days. For urgent matters or data subject access requests, please use email or phone to ensure the fastest response.</p>
+
+            <h2>8. Additional Resources</h2>
+            <p>To learn more about cookies and how to manage them, you may find the following resources helpful:</p>
+            <ul>
+                <li><a href="https://www.aboutcookies.org" target="_blank" style="color: var(--canyon-clay); font-weight: 600;">About Cookies</a></li>
+                <li><a href="https://www.allaboutcookies.org" target="_blank" style="color: var(--canyon-clay); font-weight: 600;">All About Cookies</a></li>
+                <li><a href="https://www.youronlinechoices.com" target="_blank" style="color: var(--canyon-clay); font-weight: 600;">Your Online Choices</a></li>
+                <li><a href="https://www.google.com/analytics/learn/privacy.html" target="_blank" style="color: var(--canyon-clay); font-weight: 600;">Google Analytics Privacy</a></li>
+            </ul>
+            <p>We are committed to protecting your privacy and ensuring that your online experience is safe, transparent, and enjoyable. Thank you for trusting EvergreenEdgeServices with your data.</p>
+
+            <p><strong>Last Updated:</strong> July 23, 2026.</p>
+        </section>
+    </main>
+
+    <!-- COOKIE CONSENT DIALOGUE BOX -->
+    <div id="cookieConsent" class="cookie-consent">
+        <div class="cookie-consent-content">
+            <p><strong>🍪 Cookie Notice:</strong> We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, and deliver personalized content. By clicking "Accept All," you consent to our use of all cookies. You can customize your preferences by clicking "Cookie Settings." For more information, please read our <a href="cookies.html">Cookie Policy</a> and <a href="privacy.html">Privacy Policy</a>.</p>
+        </div>
+        <div class="cookie-buttons">
+            <button class="cookie-btn cookie-btn-decline" onclick="declineCookies()">Decline</button>
+            <button class="cookie-btn cookie-btn-settings" onclick="openSettings()">Settings</button>
+            <button class="cookie-btn cookie-btn-accept" onclick="acceptCookies()">Accept All</button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="contact-info">
+            <p><strong>EvergreenEdgeServices</strong></p>
+            <p>404 Desert Bloom Parkway, Suite 100</p>
+            <p>Tucson, Arizona 85701</p>
+            <p>Phone: <strong>(555) 321-9876</strong></p>
+        </div>
+        <p>&copy; 2026 EvergreenEdgeServices. All rights reserved. Engineering Water-Wise Oases.</p>
+    </footer>
+
+    <script>
+        // Check if user has already made a choice
+        document.addEventListener('DOMContentLoaded', function() {
+            const consent = localStorage.getItem('cookieConsent');
+            if (consent === 'accepted' || consent === 'declined') {
+                document.getElementById('cookieConsent').classList.add('hidden');
+            }
+        });
+
+        // Accept all cookies
+        function acceptCookies() {
+            localStorage.setItem('cookieConsent', 'accepted');
+            document.getElementById('cookieConsent').classList.add('hidden');
+            console.log('Cookies accepted. Analytics and tracking enabled.');
+            // Here you would actually enable analytics scripts if needed
+            // For demonstration, we just hide the banner
+        }
+
+        // Decline non-essential cookies
+        function declineCookies() {
+            localStorage.setItem('cookieConsent', 'declined');
+            document.getElementById('cookieConsent').classList.add('hidden');
+            console.log('Cookies declined. Only essential cookies will be used.');
+            // Here you would disable analytics and tracking scripts
+        }
+
+        // Open settings (for demonstration - shows alert)
+        function openSettings() {
+            alert('Cookie Settings\n\nYou can manage your cookie preferences at any time using your browser settings. For more information, please refer to our Cookie Policy page.');
+            // In a more advanced implementation, this would open a settings modal
+            // For now, we just show an informational message
+        }
+
+        // Optional: If user scrolls or interacts, we could auto-hide after a delay, but we keep it visible until action is taken
+        // Also, if user clicks anywhere, we could keep it visible to ensure compliance
+        console.log('Cookie consent dialogue initialized. Please accept or decline cookies.');
+    </script>
+
+</body>
+</html>

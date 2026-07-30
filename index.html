@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EvergreenEdgeServices | Water-Wise Gardens</title>
+    <style>
+        /* CSS VARIABLES: SUNBAKED CANYON & AGAVE THEME */
+        :root {
+            --canyon-clay: #C04A33;
+            --agave-teal: #1F5F5B;
+            --desert-sun: #E2954C;
+            --alabaster: #FCF7F3;
+            --espresso: #2B1E19;
+            --white: #FFFFFF;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--alabaster);
+            color: var(--espresso);
+            line-height: 1.8;
+            overflow-x: hidden;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+        }
+
+        h1, h2, h3, nav a, footer {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(43, 30, 25, 0.08);
+            border-bottom: 3px solid var(--canyon-clay);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: var(--agave-teal);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        /* Nav Animation */
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--desert-sun);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        nav ul li a:hover {
+            color: var(--canyon-clay);
+        }
+
+        nav ul li a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* ANIMATED TYPOGRAPHIC HEADER (NO HERO IMAGE) */
+        header {
+            background: linear-gradient(-45deg, var(--canyon-clay), var(--desert-sun), var(--agave-teal), var(--espresso));
+            background-size: 300% 300%;
+            animation: canyonGlow 15s ease infinite;
+            color: var(--white);
+            padding: 10rem 2rem;
+            text-align: center;
+            border-bottom: 8px solid var(--desert-sun);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract geometric shapes in background */
+        header::before, header::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+        header::before {
+            width: 400px; height: 400px;
+            top: -100px; left: -100px;
+        }
+        header::after {
+            width: 600px; height: 600px;
+            bottom: -200px; right: -100px;
+            animation-direction: reverse;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .header-content h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            animation: dropIn 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+            opacity: 0;
+            transform: scale(1.1) translateY(-30px);
+        }
+
+        .header-content p {
+            font-size: 1.4rem;
+            max-width: 850px;
+            margin: 0 auto;
+            font-style: italic;
+            animation: fadeInRight 1.5s ease 0.6s forwards;
+            opacity: 0;
+            transform: translateX(-30px);
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 4rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(43, 30, 25, 0.05);
+            margin-bottom: 5rem;
+            position: relative;
+            animation: popUpFade 1s ease forwards;
+            animation-timeline: view();
+            animation-range: entry 5% cover 25%;
+        }
+
+        /* Decorative Accent on Sections */
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 60px;
+            height: 6px;
+            background-color: var(--canyon-clay);
+            border-radius: 0 0 4px 4px;
+        }
+
+        h2 {
+            color: var(--agave-teal);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        h3 {
+            color: var(--canyon-clay);
+            font-size: 1.7rem;
+            margin: 3rem 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--desert-sun);
+            padding-left: 1rem;
+        }
+
+        p {
+            margin-bottom: 1.8rem;
+            font-size: 1.2rem;
+            text-align: justify;
+            color: #4A3E39;
+        }
+
+        /* IMAGE GALLERIES & FLOATS WITH LINKS */
+        .img-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+        }
+
+        .img-link:hover {
+            box-shadow: 0 20px 35px rgba(192, 74, 51, 0.25);
+            transform: translateY(-8px);
+        }
+
+        .animated-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .img-link:hover .animated-img {
+            transform: scale(1.05);
+            filter: contrast(1.1) saturate(1.2);
+        }
+
+        .float-right {
+            float: right;
+            margin: 0 0 2rem 3rem;
+            width: 450px;
+        }
+
+        .float-left {
+            float: left;
+            margin: 0 3rem 2rem 0;
+            width: 450px;
+        }
+
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 4rem 0;
+        }
+
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* FOOTER — enhanced visibility */
+        footer {
+            background-color: var(--espresso);
+            color: #f0e8e0;  /* softer, more readable than pure white on dark bg */
+            text-align: center;
+            padding: 5rem 2rem;
+            border-top: 10px solid var(--agave-teal);
+            font-size: 1.1rem;
+            line-height: 1.9;
+        }
+
+        .contact-info {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-block;
+            padding: 2.5rem 4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 180, 0.2);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .contact-info strong {
+            color: #f5b87e;  /* warm desert-sun tone, stands out */
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-info p {
+            color: #f0e8e0;
+            margin-bottom: 0.4rem;
+            text-align: center;
+        }
+
+        footer p:last-of-type {
+            margin-top: 2rem;
+            font-size: 1rem;
+            opacity: 0.9;
+            color: #d4c9c0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes canyonGlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes dropIn {
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        @keyframes fadeInRight {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes popUpFade {
+            from { opacity: 0; transform: translateY(60px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes float {
+            0% { transform: rotate(0deg) translate(0, 0); }
+            50% { transform: rotate(180deg) translate(50px, 50px); }
+            100% { transform: rotate(360deg) translate(0, 0); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .float-right, .float-left {
+                float: none;
+                width: 100%;
+                margin: 0 0 2rem 0;
+            }
+            .header-content h1 { font-size: 3.5rem; }
+            .content-section { padding: 2.5rem; }
+            nav ul { gap: 15px; }
+            .contact-info { padding: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>EvergreenEdgeServices</h1>
+            <p>Pioneering the Future of Sustainable Landscapes. We engineer breathtaking, drought-defying, water-wise gardens that celebrate environmental harmony and architectural beauty.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section clearfix">
+            <h2>The Ecological Imperative of Water-Wise Gardening</h2>
+            <p>Welcome to EvergreenEdgeServices, where we believe that the traditional suburban landscape is undergoing a necessary and beautiful evolution. For over a century, the sprawling, manicured, emerald-green lawn has been a symbol of domestic success. However, this aesthetic comes at an extraordinary and increasingly unsustainable cost to our local ecosystems and municipal water reservoirs. Traditional turfgrass is an incredibly thirsty crop, entirely dependent on copious amounts of synthetic fertilizers, chemical pesticides, and, most critically, millions of gallons of potable water to survive in climates where it does not naturally belong. The era of fighting against the natural climate is over. The era of water-wise gardening—also known as xeriscaping—has arrived.</p>
+            
+            <a href="https://plus.unsplash.com/premium_photo-1749660403610-ad075c9be5e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" target="_blank" class="img-link float-right">
+                <img src="https://plus.unsplash.com/premium_photo-1749660403610-ad075c9be5e3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Beautiful drought-tolerant landscaping with succulents" class="animated-img">
+            </a>
+
+            <p>At EvergreenEdgeServices, our mission is to redefine what a residential or commercial landscape can be. We specialize in designing, installing, and maintaining environments that are intrinsically suited to their local rainfall patterns and soil conditions. Water-wise gardening is not about paving over your yard or settling for a barren, dusty expanse of gravel and a single, lonely cactus. That is a pervasive myth we are dedicated to dismantling. True xeriscaping is a vibrant, deeply textured, and phenomenally colorful discipline of horticulture. It embraces the stunning diversity of native flora, drought-tolerant perennials, architectural succulents, and meticulously designed hardscapes to create an oasis that thrives with minimal human intervention.</p>
+
+            <p>The transition to a water-wise garden is a profound act of environmental stewardship. By replacing heavily irrigated turf with deep-rooted, climate-appropriate plants, our clients routinely see their outdoor water consumption drop by 60% to 80%. This directly alleviates stress on aging municipal water infrastructure and helps preserve vital aquifers and reservoirs during periods of prolonged drought. Furthermore, by eliminating the need for frequent mowing and chemical treatments, we drastically reduce carbon emissions and prevent toxic runoff from entering local watersheds and storm drains. Your yard is no longer just a backdrop to your home; it becomes an active participant in local ecological restoration, providing a safe haven and vital forage for native pollinators, including bees, butterflies, and hummingbirds.</p>
+        </section>
+
+        <section class="content-section clearfix">
+            <h2>The Seven Core Principles of Xeriscaping</h2>
+            <p>The success of an EvergreenEdgeServices landscape is not rooted in guesswork, but rather in the strict adherence to the seven fundamental principles of xeriscaping, originally developed by the Denver Water Department. These guiding tenets form the architectural and botanical foundation of every single project we undertake.</p>
+
+            <a href="https://plus.unsplash.com/premium_photo-1723870815044-fd39c225aa89?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" target="_blank" class="img-link float-left">
+                <img src="https://plus.unsplash.com/premium_photo-1723870815044-fd39c225aa89?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Professional gardener working on soil preparation" class="animated-img">
+            </a>
+
+            <h3>1. Comprehensive Planning and Design</h3>
+            <p>A water-wise garden must be designed before a single shovel hits the earth. We conduct an exhaustive topographic and microclimate analysis of your property. We map out the trajectory of the sun throughout the year, identify natural drainage patterns, and assess existing vegetation. We divide the landscape into distinct "hydro-zones"—grouping plants with similar water needs together. This prevents the common mistake of overwatering a drought-tolerant agave simply because it was planted next to a thirsty hydrangea.</p>
+
+            <h3>2. Soil Improvement and Aeration</h3>
+            <p>Soil is the living, breathing stomach of your landscape. In many residential developments, the topsoil has been stripped away, leaving heavily compacted, biologically dead clay or pure sand. For most drought-tolerant plants, excellent drainage is absolutely mandatory; they despise sitting in waterlogged earth. We deeply amend the native soil with specialized organic compost, horticultural pumice, and expanded shale to improve tilth, encourage deep root penetration, and establish a healthy subterranean microbiome of beneficial mycorrhizal fungi.</p>
+
+            <h3>3. Practical Turf Areas</h3>
+            <p>We do not advocate for the absolute eradication of grass if it serves a distinct, practical purpose—such as a designated play area for children or pets. However, we advocate for "right-sizing" the lawn. We replace vast, unused expanses of Kentucky Bluegrass with smaller, intentional patches of drought-resistant alternatives like Buffalo Grass (Bouteloua dactyloides) or native fine fescues, which require a fraction of the water, fertilizer, and mowing.</p>
+
+            <h3>4. Efficient Irrigation Technology</h3>
+            <p>When supplemental water is needed, it must be delivered with surgical precision. We completely abandon archaic, overhead spray sprinklers that lose massive amounts of water to wind drift and evaporation. Instead, we engineer intricate, pressure-compensating drip irrigation grids. These systems deliver water drop-by-drop directly to the root zone of each specific plant, beneath a thick layer of mulch. We control these systems with EPA WaterSense-certified smart controllers that adjust watering schedules daily based on hyper-local, real-time weather data and evapotranspiration rates.</p>
+
+            <h3>5. Strategic Plant Selection</h3>
+            <p>This is where the magic happens. We curate breathtaking palettes of native and adapted plants. We utilize structural succulents like Agaves and Aloes for architectural drama. We incorporate Mediterranean herbs like Lavender, Rosemary, and Thyme for olfactory delight and resilience. We utilize flowering perennials like Russian Sage, Yarrow, and Coneflowers to provide sweeping drifts of color throughout the harshest summer months. The right plant in the right place requires virtually no supplemental care once established.</p>
+            
+            <h3>6. The Mastery of Mulch</h3>
+            <p>Mulch is the unsung hero of the water-wise garden. We apply a thick, 3-to-4-inch layer of organic mulch (such as shredded cedar or arborist wood chips) or inorganic mulch (such as decomposed granite or river rock) across all planting beds. This insulating blanket performs a triad of vital functions: it radically suppresses the germination of competing weeds, it keeps the soil temperature significantly cooler during summer heat waves, and it virtually halts moisture loss through surface evaporation.</p>
+
+            <h3>7. Appropriate Maintenance</h3>
+            <p>While a water-wise garden is fundamentally low-maintenance, it is not "no-maintenance." EvergreenEdgeServices provides specialized seasonal care. Unlike a lawn that demands weekly mowing, our gardens require periodic, skilled interventions: the structural pruning of woody shrubs, the division of perennial clumps, the deadheading of spent blooms to encourage secondary flowering, and the annual replenishment of organic mulch layers.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>The EvergreenEdgeServices Transformation Process</h2>
+            <p>Transitioning from a conventional yard to a spectacular water-wise oasis is a significant undertaking, but our streamlined, five-phase process ensures a seamless, stress-free experience from concept to completion. We handle every single technical, logistical, and horticultural detail.</p>
+            
+            <div class="image-gallery">
+                <a href="https://images.unsplash.com/photo-1767572827383-f7e62a843847?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" target="_blank" class="img-link">
+                    <img src="https://images.unsplash.com/photo-1767572827383-f7e62a843847?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Agave plant close up" class="animated-img">
+                </a>
+                <a href="https://images.unsplash.com/photo-1632346265081-eb7e5c507721?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" target="_blank" class="img-link">
+                    <img src="https://images.unsplash.com/photo-1632346265081-eb7e5c507721?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Native blooming lavender and sage" class="animated-img">
+                </a>
+            </div>
+
+            <h3>Phase I: The Discovery Consultation</h3>
+            <p>Our journey begins with an on-site, in-depth consultation. We listen intently to your aesthetic preferences, functional needs, and budget parameters. Do you want a minimalist, modern desert look with stark architectural lines and crushed gravel? Or do you prefer a lush, wild, cottage-garden feel overflowing with drought-tolerant blooms? We take detailed soil samples and meticulously map the property's sun exposure, wind patterns, and existing drainage infrastructure.</p>
+
+            <h3>Phase II: Architectural Design and Master Planning</h3>
+            <p>Our landscape architects retreat to the studio to synthesize the data gathered. We produce stunning, scaled, 3D architectural renderings of your future garden. This master plan details every element: the precise layout of custom hardscaping, the routing of the new subterranean drip irrigation grid, the placement of low-voltage LED landscape lighting, and an exhaustive, itemized botanical key detailing the exact species, cultivar, and placement of every plant.</p>
+
+            <h3>Phase III: Site Preparation and Turf Eradication</h3>
+            <p>Before new life can be planted, the old must be cleared. We do not use highly toxic, broad-spectrum chemical herbicides like glyphosate to kill existing lawns. Instead, we utilize mechanical removal via sod cutters, or eco-friendly solarization and sheet mulching techniques to naturally break down the existing turf into usable compost. Once cleared, we execute all heavy earthmoving, establishing proper grading to capture rainwater and direct it toward planting beds via subtle swales and dry creek beds.</p>
+
+            <h3>Phase IV: Hardscaping and Subterranean Infrastructure</h3>
+            <p>The permanent bones of the garden are installed next. Our masons construct elegant retaining walls, flagstone patios, decomposed granite pathways, and fire pit enclaves. Simultaneously, our irrigation technicians trench and install the master valves, PVC mainlines, and the intricate, localized drip emitter networks. We also run the heavy-gauge wiring for the automated landscape lighting system, ensuring the garden is as spectacular at midnight as it is at noon.</p>
+
+            <h3>Phase V: Planting, Mulching, and System Calibration</h3>
+            <p>This is the crescendo of the project. Our horticulturalists meticulously place each plant according to the master plan, ensuring they are planted at the exact correct depth. We inoculate the root zones with mycorrhizal fungi to eliminate transplant shock and accelerate establishment. We then blanket the entire area in a deep layer of premium mulch. Finally, we activate and calibrate the smart irrigation controller, establishing a highly specific watering schedule designed to train the new roots to dive deep into the soil for moisture.</p>
+        </section>
+
+        <section class="content-section clearfix">
+            <h2>Harnessing the Power of Rainwater: Passive Catchment Systems</h2>
+            <p>A truly water-wise garden does not merely survive on less municipal water; it actively harvests the water provided by nature. At EvergreenEdgeServices, we specialize in the integration of passive rainwater catchment systems, turning your entire property into a sponge that captures and utilizes every drop of precipitation.</p>
+
+            <a href="https://images.unsplash.com/photo-1741362278079-6faa25f13816?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" target="_blank" class="img-link float-right">
+                <img src="https://images.unsplash.com/photo-1741362278079-6faa25f13816?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Beautifully constructed stone pathway in garden" class="animated-img">
+            </a>
+
+            <p>Traditionally, gutters and downspouts are designed to forcefully eject rainwater away from the house and directly into the street, where it picks up motor oil and chemical fertilizers before dumping into local waterways. We view roof runoff as an incredibly valuable asset. We re-route downspouts to empty directly into beautifully crafted, naturally lined "dry creek beds." These aesthetic features look like stunning, natural stone riverbeds during dry weather. But during a storm, they become highly functional channels that guide rushing rainwater away from the foundation and into carefully excavated rain gardens.</p>
+
+            <p>A rain garden is a shallow, purposefully depressed basin planted with deep-rooted, highly resilient native plants that can handle temporary inundation followed by prolonged drought. When it rains, the basin fills with water, allowing it to slowly percolate deep into the subsoil over 24 to 48 hours. This process naturally filters pollutants out of the water, safely recharges the local groundwater aquifer, and provides deep, sustaining hydration to the surrounding trees and shrubs. By keeping rainwater on-site, we drastically reduce the garden's reliance on the municipal grid.</p>
+        </section>
+        
+        <section class="content-section">
+            <h2>The Economic Reality: An Investment That Pays You Back</h2>
+            <p>Beyond the undeniable environmental benefits and the staggering aesthetic upgrade, transitioning to an EvergreenEdgeServices water-wise garden is one of the most brilliant financial investments a property owner can make. While the initial upfront cost of redesign, hardscaping, and planting is a capital expenditure, the return on investment (ROI) begins accruing immediately.</p>
+            
+            <p>Firstly, the reduction in utility bills is profound and permanent. Depending on your municipality's tiered water pricing, eliminating a heavily irrigated lawn can save thousands of dollars annually. As water scarcity becomes a more pressing global issue, the cost of municipal water will only continue to rise, making a drought-tolerant landscape an excellent hedge against utility inflation. Secondly, you will eliminate the recurring monthly costs associated with conventional lawn care: no more paying for weekly mowing, edge trimming, core aeration, seasonal fertilizing, or toxic grub control treatments.</p>
+
+            <p>Furthermore, a professionally designed and installed xeriscape significantly increases property value. Real estate studies consistently show that homes featuring mature, low-maintenance, water-efficient landscaping command a premium on the market and sell much faster than homes with demanding, high-maintenance lawns. Modern home buyers are highly conscious of utility costs and increasingly prefer outdoor living spaces—like fire pit lounges and shaded dining patios—over expanses of grass they have to spend their weekends maintaining. Investing in EvergreenEdgeServices is investing in the long-term equity, sustainability, and unparalleled beauty of your property.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="contact-info">
+            <p><strong>EvergreenEdgeServices</strong></p>
+            <p>404 Desert Bloom Parkway, Suite 100</p>
+            <p>Tucson, Arizona 85701</p>
+            <p>Phone: <strong>(555) 321-9876</strong></p>
+        </div>
+        <p>&copy; 2026 EvergreenEdgeServices. All rights reserved. Engineering Water-Wise Oases.</p>
+    </footer>
+
+</body>
+</html>

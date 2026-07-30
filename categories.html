@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Categories · EvergreenEdgeServices</title>
+    <style>
+        /* CSS VARIABLES: SUNBAKED CANYON & AGAVE THEME */
+        :root {
+            --canyon-clay: #C04A33;
+            --agave-teal: #1F5F5B;
+            --desert-sun: #E2954C;
+            --alabaster: #FCF7F3;
+            --espresso: #2B1E19;
+            --white: #FFFFFF;
+            --dark-text: #1a1412;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--alabaster);
+            color: var(--dark-text);
+            line-height: 1.9;
+            overflow-x: hidden;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            font-size: 18px;
+        }
+
+        h1, h2, h3, h4, nav a, footer {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(43, 30, 25, 0.08);
+            border-bottom: 3px solid var(--canyon-clay);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: var(--agave-teal);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--desert-sun);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        nav ul li a:hover {
+            color: var(--canyon-clay);
+        }
+
+        nav ul li a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(145deg, #2d4a45, var(--agave-teal));
+            color: var(--white);
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            border-bottom: 8px solid var(--desert-sun);
+        }
+
+        .header-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content p {
+            font-size: 1.5rem;
+            max-width: 750px;
+            margin: 0 auto;
+            font-style: italic;
+            opacity: 0.95;
+            color: #f5ede7;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 4rem 4.5rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(43, 30, 25, 0.05);
+            margin-bottom: 4rem;
+            position: relative;
+            animation: popUpFade 1s ease forwards;
+            animation-timeline: view();
+            animation-range: entry 5% cover 25%;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 60px;
+            height: 6px;
+            background-color: var(--canyon-clay);
+            border-radius: 0 0 4px 4px;
+        }
+
+        h2 {
+            color: var(--agave-teal);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            border-bottom: 2px solid var(--desert-sun);
+            padding-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            color: var(--canyon-clay);
+            font-size: 1.8rem;
+            margin: 3rem 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--desert-sun);
+            padding-left: 1rem;
+            font-weight: 700;
+        }
+
+        h4 {
+            color: var(--agave-teal);
+            font-size: 1.4rem;
+            margin: 2rem 0 0.8rem 0;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 1.8rem;
+            font-size: 1.2rem;
+            text-align: justify;
+            color: var(--dark-text);
+            line-height: 1.9;
+        }
+
+        ul, ol {
+            margin: 1.8rem 0 2rem 2.5rem;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+            line-height: 1.9;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--dark-text);
+        }
+
+        li strong {
+            color: var(--agave-teal);
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: #f6efe9;
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            border-left: 10px solid var(--canyon-clay);
+            margin: 2.5rem 0;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+        }
+
+        .highlight-box strong {
+            color: var(--canyon-clay);
+            font-weight: 800;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin: 3rem 0;
+        }
+
+        .category-card {
+            background: #f9f5f0;
+            padding: 2rem 2rem 2.5rem;
+            border-radius: 16px;
+            border-top: 6px solid var(--canyon-clay);
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(192, 74, 51, 0.15);
+            background: #fcf8f5;
+        }
+
+        .category-card h4 {
+            color: var(--canyon-clay);
+            font-size: 1.5rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--desert-sun);
+            padding-bottom: 0.5rem;
+        }
+
+        .category-card p {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-card ul {
+            margin: 0.5rem 0 0 1.2rem;
+            font-size: 1rem;
+        }
+
+        .category-card ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        .img-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            margin: 2rem 0;
+        }
+
+        .img-link:hover {
+            box-shadow: 0 20px 35px rgba(192, 74, 51, 0.25);
+            transform: translateY(-6px);
+        }
+
+        .animated-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .img-link:hover .animated-img {
+            transform: scale(1.03);
+            filter: contrast(1.05) saturate(1.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--espresso);
+            color: #f0e8e0;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-top: 10px solid var(--agave-teal);
+            font-size: 1.2rem;
+            line-height: 1.9;
+        }
+
+        .contact-info {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-block;
+            padding: 2.5rem 4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 180, 0.2);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .contact-info strong {
+            color: #f5b87e;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-info p {
+            color: #f0e8e0;
+            margin-bottom: 0.4rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        footer p:last-of-type {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: #d4c9c0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes popUpFade {
+            from { opacity: 0; transform: translateY(60px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-content h1 { font-size: 2.8rem; }
+            .content-section { padding: 2.5rem; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.95rem; }
+            .contact-info { padding: 1.8rem; }
+            ul, ol { margin-left: 1.5rem; }
+            body { font-size: 16px; }
+            p { font-size: 1.05rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.5rem; }
+            .category-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>Service Categories</h1>
+            <p>Explore our comprehensive range of water-wise landscaping services — from design and installation to maintenance and beyond.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>Our Expertise, Categorized</h2>
+            <p>At EvergreenEdgeServices, we offer a full spectrum of services designed to transform any property into a thriving, sustainable, and visually stunning water-wise landscape. We understand that every client has unique needs, budgets, and aesthetic preferences. That's why we've organized our offerings into distinct service categories, allowing you to select the precise level of involvement that suits your project. Whether you require a full-scale, turnkey landscape renovation, a targeted consultation, or ongoing maintenance for an existing garden, we have the expertise and resources to deliver exceptional results. Our team of certified horticulturalists, landscape architects, and irrigation specialists work collaboratively to ensure that every project, regardless of size or scope, adheres to the highest standards of quality, sustainability, and design excellence. Below, we provide a detailed overview of our core service categories.</p>
+
+            <a href="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" target="_blank" class="img-link">
+                <img src="https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Beautiful water-wise garden landscape" class="animated-img">
+            </a>
+
+            <h3>Comprehensive Service Categories</h3>
+            <p>Our services are structured to provide flexible, scalable solutions that evolve with your needs. From the initial spark of an idea to the long-term stewardship of your garden, we are your trusted partner in sustainable landscaping.</p>
+
+            <!-- Category Grid -->
+            <div class="category-grid">
+                <div class="category-card">
+                    <h4>🌿 Design &amp; Consultation</h4>
+                    <p>Expert guidance and creative vision for your landscape project.</p>
+                    <ul>
+                        <li><strong>Site Analysis:</strong> Soil testing, sun mapping, drainage assessment</li>
+                        <li><strong>Conceptual Design:</strong> Mood boards, sketches, and 3D renderings</li>
+                        <li><strong>Hydro-zoning:</strong> Strategic plant grouping by water needs</li>
+                        <li><strong>Permit Assistance:</strong> Navigating local regulations and HOA approvals</li>
+                    </ul>
+                </div>
+
+                <div class="category-card">
+                    <h4>🌱 Installation &amp; Construction</h4>
+                    <p>Professional execution of your landscape vision with precision and care.</p>
+                    <ul>
+                        <li><strong>Hardscaping:</strong> Patios, retaining walls, pathways, fire pits</li>
+                        <li><strong>Softscaping:</strong> Plant selection, placement, and installation</li>
+                        <li><strong>Irrigation Systems:</strong> Drip irrigation, smart controllers, rainwater harvesting</li>
+                        <li><strong>Turf Eradication:</strong> Eco-friendly lawn removal and replacement</li>
+                    </ul>
+                </div>
+
+                <div class="category-card">
+                    <h4>💧 Irrigation &amp; Water Management</h4>
+                    <p>Advanced water delivery systems for maximum efficiency and plant health.</p>
+                    <ul>
+                        <li><strong>Drip Irrigation Design:</strong> Precision watering directly to root zones</li>
+                        <li><strong>Smart Controllers:</strong> Weather-based scheduling and remote access</li>
+                        <li><strong>Rainwater Harvesting:</strong> Cisterns, rain gardens, and dry creek beds</li>
+                        <li><strong>Graywater Systems:</strong> Reusing household water for irrigation</li>
+                    </ul>
+                </div>
+
+                <div class="category-card">
+                    <h4>🌻 Maintenance &amp; Care</h4>
+                    <p>Ongoing stewardship to keep your garden thriving year-round.</p>
+                    <ul>
+                        <li><strong>Seasonal Pruning:</strong> Structural and aesthetic trimming of shrubs and trees</li>
+                        <li><strong>Mulch Replenishment:</strong> Maintaining optimal soil moisture and weed suppression</li>
+                        <li><strong>Fertilization:</strong> Organic and slow-release nutrient programs</li>
+                        <li><strong>Pest Management:</strong> Integrated pest management (IPM) strategies</li>
+                    </ul>
+                </div>
+
+                <div class="category-card">
+                    <h4>🌾 Native &amp; Pollinator Gardens</h4>
+                    <p>Specialized designs that support local ecosystems and biodiversity.</p>
+                    <ul>
+                        <li><strong>Native Plant Palettes:</strong> Regionally adapted, drought-tolerant species</li>
+                        <li><strong>Pollinator Habitats:</strong> Attracting bees, butterflies, and hummingbirds</li>
+                        <li><strong>Wildflower Meadows:</strong> Low-maintenance, high-impact naturalistic plantings</li>
+                        <li><strong>Ecological Restoration:</strong> Rehabilitating degraded landscapes</li>
+                    </ul>
+                </div>
+
+                <div class="category-card">
+                    <h4>🏡 Outdoor Living Spaces</h4>
+                    <p>Seamlessly blending nature with functional, beautiful outdoor areas.</p>
+                    <ul>
+                        <li><strong>Outdoor Kitchens:</strong> Custom cooking and dining areas</li>
+                        <li><strong>Fire Features:</strong> Fire pits, fireplaces, and outdoor heaters</li>
+                        <li><strong>Lighting Design:</strong> Low-voltage LED landscape illumination</li>
+                        <li><strong>Water Features:</strong> Fountains, ponds, and recirculating streams</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>Detailed Service Descriptions</h3>
+            
+            <h4>1. Design &amp; Consultation Services</h4>
+            <p>Our design and consultation services are the foundation upon which all successful projects are built. We begin with a comprehensive on-site assessment, during which we analyze your property's unique microclimate, soil composition, sun exposure, and existing vegetation. We also take the time to understand your aesthetic preferences, functional requirements, and budget. Our landscape architects then translate this information into a detailed, scaled master plan that includes plant palettes, hardscape layouts, irrigation schematics, and 3D renderings. We believe that great design is a collaborative process, and we work closely with you to refine every detail until the plan perfectly aligns with your vision. This category also includes specialized services such as HOA approval assistance, permit navigation, and environmental impact assessments.</p>
+
+            <h4>2. Installation &amp; Construction Services</h4>
+            <p>Once the design is finalized, our skilled installation team brings it to life. We pride ourselves on meticulous craftsmanship and attention to detail. Our installation services encompass all aspects of landscape construction, including hardscaping (patios, retaining walls, pathways, and fire pits), softscaping (plant selection, placement, and installation), and the integration of advanced irrigation systems. We use only the highest quality materials and plants, and we follow strict industry best practices to ensure long-term durability and performance. We also specialize in eco-friendly turf eradication, using mechanical removal or solarization techniques to eliminate lawns without the use of harmful chemicals. Our goal is to deliver a finished landscape that exceeds your expectations and provides years of enjoyment.</p>
+
+            <div class="highlight-box">
+                <strong>Pro Tip:</strong> Our installation teams are fully licensed, insured, and bonded. We stand behind our work with comprehensive warranties on both materials and labor.
+            </div>
+
+            <h4>3. Irrigation &amp; Water Management</h4>
+            <p>Water is the lifeblood of any garden, but it is also our most precious resource. That's why we place such a strong emphasis on efficient irrigation and water management. Our systems are designed to deliver water precisely where it's needed, with minimal waste. We specialize in pressure-compensating drip irrigation, which emits water slowly and evenly directly to the root zone of each plant, eliminating the losses associated with wind drift and evaporation. We also integrate EPA WaterSense-certified smart controllers that adjust watering schedules based on real-time weather data and evapotranspiration rates. In addition, we design and install rainwater harvesting systems, including cisterns, rain gardens, and dry creek beds, to capture and utilize every drop of precipitation that falls on your property. Our holistic approach to water management not only conserves water but also promotes healthier, more resilient plants.</p>
+
+            <h4>4. Maintenance &amp; Care Services</h4>
+            <p>A water-wise garden is inherently low-maintenance, but it does require periodic, skilled attention to remain healthy and beautiful. Our maintenance services are tailored to the specific needs of your landscape and include seasonal pruning, mulch replenishment, organic fertilization, integrated pest management (IPM), and system checks for irrigation components. We also offer a comprehensive annual maintenance program that includes spring and fall cleanups, soil testing, and plant health assessments. Our goal is to take the guesswork out of garden care, allowing you to enjoy your outdoor space without the stress of ongoing maintenance. We work proactively to identify and address potential issues before they become problems, ensuring that your landscape continues to thrive year after year.</p>
+
+            <h4>5. Native &amp; Pollinator Gardens</h4>
+            <p>In recent years, there has been a growing awareness of the critical role that gardens play in supporting local ecosystems. Our native and pollinator garden services are designed to create vibrant, biodiverse landscapes that serve as havens for bees, butterflies, hummingbirds, and other beneficial wildlife. We curate plant palettes that feature regionally native species, which are naturally adapted to local climate and soil conditions and require minimal water, fertilizer, and pesticides. These gardens not only provide essential habitat and forage for pollinators but also offer a unique aesthetic that changes dramatically with the seasons. Whether you're interested in a formal native garden, a wildflower meadow, or an ecological restoration project, our team has the expertise to create a landscape that is both beautiful and ecologically meaningful.</p>
+
+            <h4>6. Outdoor Living Spaces</h4>
+            <p>Today's homeowners increasingly view their outdoor spaces as extensions of their indoor living areas. Our outdoor living services are designed to create functional, comfortable, and beautiful environments for relaxation, dining, and entertainment. We specialize in the design and construction of outdoor kitchens, custom fire pits and fireplaces, low-voltage LED lighting systems, and water features such as fountains and recirculating streams. We seamlessly integrate these elements with the surrounding landscape, ensuring that your outdoor living space feels like a natural extension of your home. Whether you envision a cozy patio for intimate gatherings or a grand outdoor entertaining area, we have the creativity and technical skills to bring your vision to life.</p>
+
+            <h3>Why Choose EvergreenEdgeServices?</h3>
+            <p>With so many landscaping companies to choose from, why should you trust EvergreenEdgeServices with your project? The answer lies in our unwavering commitment to excellence, sustainability, and client satisfaction. Here are just a few reasons why our clients choose us:</p>
+            <ul>
+                <li><strong>Unmatched Expertise:</strong> Our team includes certified horticulturalists, landscape architects, and irrigation specialists with decades of collective experience.</li>
+                <li><strong>Commitment to Sustainability:</strong> We are passionate about environmental stewardship and incorporate sustainable practices into every aspect of our work.</li>
+                <li><strong>Personalized Service:</strong> We treat every project as unique and work closely with our clients to achieve their specific goals.</li>
+                <li><strong>Quality Craftsmanship:</strong> We use only the finest materials and plants, and we stand behind the quality of our work with comprehensive warranties.</li>
+                <li><strong>Full-Service Capability:</strong> From design and installation to maintenance and care, we offer a comprehensive range of services under one roof.</li>
+                <li><strong>Transparent Pricing:</strong> We provide detailed, itemized estimates and work within your budget without compromising quality.</li>
+            </ul>
+            <p>When you choose EvergreenEdgeServices, you're not just hiring a landscaping company — you're partnering with a team of dedicated professionals who are passionate about creating beautiful, sustainable, and resilient landscapes that will enhance your property for years to come.</p>
+
+            <h3>Our Process: From Vision to Reality</h3>
+            <p>We believe that a successful project is the result of a clear, structured, and collaborative process. Our proven project methodology ensures that every detail is addressed, and that you are informed and engaged at every stage of the journey.</p>
+            <ol>
+                <li><strong>Initial Consultation:</strong> We meet with you to discuss your vision, assess your property, and identify your needs and goals.</li>
+                <li><strong>Concept Development:</strong> Our design team creates preliminary sketches, mood boards, and conceptual plans for your review and feedback.</li>
+                <li><strong>Design Refinement:</strong> Based on your feedback, we refine the design, incorporating detailed plant palettes, hardscape layouts, and irrigation schematics.</li>
+                <li><strong>Installation Planning:</strong> We develop a detailed project timeline, coordinate material procurement, and schedule our installation teams.</li>
+                <li><strong>Installation:</strong> Our skilled technicians execute the project with precision and care, keeping you informed of progress throughout.</li>
+                <li><strong>Final Walkthrough:</strong> We conduct a thorough walkthrough with you to ensure that every aspect of the project meets your expectations.</li>
+                <li><strong>Ongoing Support:</strong> We offer ongoing maintenance and care services to keep your landscape looking its best.</li>
+            </ol>
+            <p>This structured approach ensures that your project is delivered on time, within budget, and to the highest standards of quality. We are with you every step of the way, from the initial spark of an idea to the long-term stewardship of your garden.</p>
+
+            <h3>Frequently Asked Questions About Our Services</h3>
+            <p>To help you better understand our offerings and how we work, we've compiled answers to some of the most common questions we receive from clients.</p>
+            <ul>
+                <li><strong>Q: How much does a typical project cost?</strong><br>A: The cost of a project varies widely depending on its scope, size, and complexity. We provide detailed, no-obligation estimates after our initial consultation and site assessment.</li>
+                <li><strong>Q: How long does a typical installation take?</strong><br>A: Project timelines vary based on the scope of work. A small residential garden may take 2-4 weeks, while larger, more complex projects can take several months. We provide a detailed timeline during the planning phase.</li>
+                <li><strong>Q: Do you offer ongoing maintenance?</strong><br>A: Yes, we offer comprehensive maintenance and care programs tailored to the specific needs of your landscape. We also provide seasonal services such as pruning, mulching, and fertilization.</li>
+                <li><strong>Q: Do you work with HOAs and local permitting authorities?</strong><br>A: Absolutely. We have extensive experience navigating HOA guidelines and local building codes. We can assist with the preparation and submission of all necessary documentation.</li>
+                <li><strong>Q: Are your plants and materials sustainably sourced?</strong><br>A: We prioritize working with local nurseries and suppliers that share our commitment to sustainability. We also use recycled and locally sourced materials for hardscaping wherever possible.</li>
+            </ul>
+
+            <div class="highlight-box">
+                <strong>Ready to Get Started?</strong> Contact EvergreenEdgeServices today to schedule your initial consultation. We look forward to helping you create a water-wise landscape that is as beautiful as it is sustainable.
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contact-info">
+            <p><strong>EvergreenEdgeServices</strong></p>
+            <p>404 Desert Bloom Parkway, Suite 100</p>
+            <p>Tucson, Arizona 85701</p>
+            <p>Phone: <strong>(555) 321-9876</strong></p>
+        </div>
+        <p>&copy; 2026 EvergreenEdgeServices. All rights reserved. Engineering Water-Wise Oases.</p>
+    </footer>
+
+</body>
+</html>

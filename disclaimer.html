@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disclaimer · EvergreenEdgeServices</title>
+    <style>
+        /* CSS VARIABLES: SUNBAKED CANYON & AGAVE THEME — consistent with index */
+        :root {
+            --canyon-clay: #C04A33;
+            --agave-teal: #1F5F5B;
+            --desert-sun: #E2954C;
+            --alabaster: #FCF7F3;
+            --espresso: #2B1E19;
+            --white: #FFFFFF;
+            --dark-text: #1a1412;
+            --medium-text: #2d221e;
+            --light-text: #4a3a33;
+        }
+
+        /* RESET & BASE STYLES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--alabaster);
+            color: var(--dark-text);
+            line-height: 1.9;
+            overflow-x: hidden;
+            font-family: 'Palatino Linotype', 'Book Antiqua', Palatino, serif;
+            font-size: 18px;
+        }
+
+        h1, h2, h3, nav a, footer {
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        /* NAVIGATION */
+        nav {
+            background-color: var(--white);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 15px rgba(43, 30, 25, 0.08);
+            border-bottom: 3px solid var(--canyon-clay);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 35px;
+        }
+
+        nav ul li a {
+            color: var(--agave-teal);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 3px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--desert-sun);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+
+        nav ul li a:hover {
+            color: var(--canyon-clay);
+        }
+
+        nav ul li a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* HEADER — disclaimer tone */
+        header {
+            background: linear-gradient(145deg, var(--espresso), #3d2a22);
+            color: var(--white);
+            padding: 6rem 2rem 5rem;
+            text-align: center;
+            border-bottom: 8px solid var(--desert-sun);
+        }
+
+        .header-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            color: #ffffff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .header-content p {
+            font-size: 1.5rem;
+            max-width: 750px;
+            margin: 0 auto;
+            font-style: italic;
+            opacity: 0.95;
+            color: #f5ede7;
+        }
+
+        /* MAIN CONTENT */
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        .content-section {
+            background: var(--white);
+            padding: 4rem 4.5rem;
+            border-radius: 16px;
+            box-shadow: 0 15px 40px rgba(43, 30, 25, 0.05);
+            margin-bottom: 4rem;
+            position: relative;
+            animation: popUpFade 1s ease forwards;
+            animation-timeline: view();
+            animation-range: entry 5% cover 25%;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 40px;
+            width: 60px;
+            height: 6px;
+            background-color: var(--canyon-clay);
+            border-radius: 0 0 4px 4px;
+        }
+
+        h2 {
+            color: var(--agave-teal);
+            font-size: 2.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            border-bottom: 2px solid var(--desert-sun);
+            padding-bottom: 0.75rem;
+            font-weight: 800;
+        }
+
+        h3 {
+            color: var(--canyon-clay);
+            font-size: 1.8rem;
+            margin: 3rem 0 1rem 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-left: 4px solid var(--desert-sun);
+            padding-left: 1rem;
+            font-weight: 700;
+        }
+
+        p {
+            margin-bottom: 1.8rem;
+            font-size: 1.2rem;
+            text-align: justify;
+            color: var(--dark-text);
+            line-height: 1.9;
+        }
+
+        ul, ol {
+            margin: 1.8rem 0 2rem 2.5rem;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+            line-height: 1.9;
+        }
+
+        li {
+            margin-bottom: 0.8rem;
+            color: var(--dark-text);
+        }
+
+        li strong {
+            color: var(--agave-teal);
+            font-weight: 700;
+        }
+
+        .highlight-box {
+            background: #f6efe9;
+            padding: 2rem 2.5rem;
+            border-radius: 16px;
+            border-left: 10px solid var(--canyon-clay);
+            margin: 2.5rem 0;
+            font-size: 1.2rem;
+            color: var(--dark-text);
+        }
+
+        .highlight-box strong {
+            color: var(--canyon-clay);
+            font-weight: 800;
+        }
+
+        .highlight-box p {
+            color: var(--dark-text);
+            margin-bottom: 0;
+        }
+
+        /* SPECIAL STYLING FOR THE "GENERAL INFORMATION & ACCEPTANCE" SECTION */
+        .content-section:first-of-type {
+            background: linear-gradient(135deg, #faf5f0 0%, #f0e8e0 100%);
+            border: 2px solid var(--canyon-clay);
+            border-top: 6px solid var(--canyon-clay);
+            box-shadow: 0 20px 50px rgba(192, 74, 51, 0.12);
+        }
+
+        .content-section:first-of-type h2 {
+            color: #8a3a2a;
+            font-size: 3rem;
+            border-bottom-color: var(--canyon-clay);
+            text-shadow: 0 1px 3px rgba(192, 74, 51, 0.15);
+        }
+
+        .content-section:first-of-type p {
+            font-size: 1.25rem;
+            color: #1a1210;
+            font-weight: 500;
+        }
+
+        .content-section:first-of-type::before {
+            background-color: var(--canyon-clay);
+            width: 80px;
+            height: 8px;
+            left: 40px;
+        }
+
+        /* Additional emphasis for the first paragraph */
+        .content-section:first-of-type p:first-of-type {
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: #0f0a08;
+            background: rgba(192, 74, 51, 0.06);
+            padding: 1.2rem 1.8rem;
+            border-radius: 12px;
+            border-left: 6px solid var(--canyon-clay);
+        }
+
+        .img-link {
+            display: block;
+            overflow: hidden;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            margin: 2rem 0;
+        }
+
+        .img-link:hover {
+            box-shadow: 0 20px 35px rgba(192, 74, 51, 0.25);
+            transform: translateY(-6px);
+        }
+
+        .animated-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+
+        .img-link:hover .animated-img {
+            transform: scale(1.03);
+            filter: contrast(1.05) saturate(1.1);
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--espresso);
+            color: #f0e8e0;
+            text-align: center;
+            padding: 5rem 2rem;
+            border-top: 10px solid var(--agave-teal);
+            font-size: 1.2rem;
+            line-height: 1.9;
+        }
+
+        .contact-info {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            background: rgba(255, 255, 255, 0.08);
+            display: inline-block;
+            padding: 2.5rem 4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 215, 180, 0.2);
+            backdrop-filter: blur(2px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        
+        .contact-info strong {
+            color: #f5b87e;
+            font-size: 1.6rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .contact-info p {
+            color: #f0e8e0;
+            margin-bottom: 0.4rem;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+
+        footer p:last-of-type {
+            margin-top: 2rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: #d4c9c0;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            padding-top: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* KEYFRAME ANIMATIONS */
+        @keyframes popUpFade {
+            from { opacity: 0; transform: translateY(60px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .header-content h1 { font-size: 2.8rem; }
+            .content-section { padding: 2.5rem; }
+            nav ul { gap: 15px; }
+            nav ul li a { font-size: 0.95rem; }
+            .contact-info { padding: 1.8rem; }
+            ul, ol { margin-left: 1.5rem; }
+            body { font-size: 16px; }
+            p { font-size: 1.05rem; }
+            h2 { font-size: 2.2rem; }
+            h3 { font-size: 1.5rem; }
+            .content-section:first-of-type h2 { font-size: 2.3rem; }
+            .content-section:first-of-type p:first-of-type { 
+                font-size: 1.1rem; 
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
+            <li><a href="disclaimer.html">Disclaimer</a></li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="terms.html">Terms</a></li>
+            <li><a href="cookies.html">Cookies</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <header>
+        <div class="header-content">
+            <h1>Disclaimer</h1>
+            <p>Please read this disclaimer carefully. It governs your use of our website and services, and outlines important limitations of liability.</p>
+        </div>
+    </header>
+
+    <main>
+        <section class="content-section">
+            <h2>General Information &amp; Acceptance</h2>
+            <p>Welcome to EvergreenEdgeServices. This disclaimer (“Disclaimer”) applies to the entire content of the EvergreenEdgeServices website (the “Site”), including all pages, documents, and materials available through the Site, as well as any communications, consultations, designs, and services provided by EvergreenEdgeServices (“we”, “us”, or “our”). By accessing, browsing, or using this Site, or by engaging our services, you (the “user”, “visitor”, or “client”) acknowledge that you have read, understood, and agree to be bound by the terms and conditions set forth in this Disclaimer. If you do not agree with any part of this Disclaimer, you must immediately discontinue use of the Site and refrain from engaging our services. This Disclaimer is a legally binding agreement between you and EvergreenEdgeServices, and it is intended to provide clarity regarding the nature of the information and services we offer, as well as the limitations of our liability. We reserve the right to modify, amend, or update this Disclaimer at any time without prior notice. Any changes will be effective immediately upon posting on this page, and your continued use of the Site or services after any such changes constitutes your acceptance of the revised Disclaimer. It is your responsibility to review this Disclaimer periodically to stay informed of any updates. This Disclaimer is governed by the laws of the State of Arizona, and any disputes arising from or related to this Disclaimer shall be resolved in the courts of Pima County, Arizona.</p>
+
+            <a href="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" target="_blank" class="img-link">
+                <img src="https://images.unsplash.com/photo-1584824486509-112e4181ff6b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Legal disclaimer and liability concept" class="animated-img">
+            </a>
+
+            <h2>1. No Professional Advice — For Informational Purposes Only</h2>
+            <p>The content, information, articles, guides, images, and other materials published on this Site (the “Content”) are provided for general informational and educational purposes only. The Content is not intended to constitute, and should not be construed as, professional advice, including but not limited to legal, financial, horticultural, architectural, engineering, or design advice. While we strive to ensure that the information on this Site is accurate, current, and reliable, we make no representations, warranties, or guarantees of any kind, express or implied, about the completeness, accuracy, reliability, suitability, or availability of the Content. Any reliance you place on such information is strictly at your own risk. We strongly encourage you to consult with qualified professionals, such as licensed landscape architects, certified arborists, soil scientists, and local building officials, before implementing any landscaping, irrigation, or construction project. EvergreenEdgeServices does not assume any responsibility or liability for any decisions made or actions taken based on the Content of this Site. The information provided is not a substitute for professional judgment, and you should never disregard professional advice or delay in seeking it based on something you have read on this Site.</p>
+
+            <h2>2. Services and Project Outcomes</h2>
+            <p>EvergreenEdgeServices provides professional landscape design, consultation, installation, and maintenance services. However, the outcome of any landscaping project is subject to numerous variables beyond our control, including but not limited to weather conditions, soil composition, plant health, pest infestations, water quality, and client maintenance practices. While we apply our expertise, experience, and industry best practices to every project, we cannot guarantee the exact growth, flowering, survival, or long-term health of any plant material. Similarly, we cannot guarantee that the final installed landscape will exactly match design renderings, as natural variations in materials, light conditions, and growth patterns are inherent to living systems. We provide our services on an “as is” and “as available” basis, without any warranties, express or implied, regarding the durability, performance, or longevity of the installed landscape. Any references to water savings, carbon footprint reduction, or other environmental benefits are estimates based on typical conditions and should not be considered guarantees. Our liability for any claim arising out of or related to our services is limited as set forth in this Disclaimer and our Terms of Service.</p>
+
+            <div class="highlight-box">
+                <strong>Important:</strong> EvergreenEdgeServices is not a licensed engineering or architectural firm unless explicitly stated. All structural designs, hardscape plans, and drainage solutions are provided for informational purposes and must be reviewed and approved by licensed professionals in your jurisdiction before implementation.
+            </div>
+
+            <h2>3. Third-Party Links and References</h2>
+            <p>Our Site may contain links to third-party websites, social media platforms, and external resources that are not owned, controlled, or operated by EvergreenEdgeServices. These links are provided for your convenience and reference only. We do not endorse, sponsor, or assume any responsibility for the content, products, services, or privacy practices of any third-party sites. We have not reviewed all of the sites linked to our Site and are not responsible for the accuracy, legality, or appropriateness of any content, advertising, products, or other materials available on or through such external sites. You access third-party websites at your own risk, and we encourage you to review the terms of use and privacy policies of any third-party site you visit. We disclaim all liability for any loss, damage, or injury arising from or related to your use of any third-party site or resource. Furthermore, any reference to third-party products, services, or publications on our Site does not constitute or imply our endorsement or recommendation of such products, services, or publications.</p>
+
+            <h2>4. Limitation of Liability</h2>
+            <p>To the fullest extent permitted by applicable law, EvergreenEdgeServices, its owners, directors, employees, agents, affiliates, and representatives shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages, including but not limited to loss of profits, loss of data, loss of use, business interruption, or any other damages or losses, arising out of or in any way connected with:</p>
+            <ul>
+                <li>Your use of or inability to use the Site or any Content;</li>
+                <li>Your reliance on any information provided on the Site or through our services;</li>
+                <li>Any errors, omissions, or inaccuracies in the Content;</li>
+                <li>Any unauthorized access to or use of our servers and/or any personal information stored therein;</li>
+                <li>Any interruption or cessation of transmission to or from our Site;</li>
+                <li>Any bugs, viruses, Trojan horses, or other harmful code that may be transmitted to or through our Site by third parties;</li>
+                <li>Any loss or damage to plants, materials, or property resulting from our services, including but not limited to weather events, pest infestations, soil conditions, or improper maintenance by the client;</li>
+                <li>Any claim arising out of or related to a third-party service provider or subcontractor engaged by us.</li>
+            </ul>
+            <p>This limitation of liability applies regardless of the legal theory under which the claim is asserted, whether in contract, tort (including negligence), strict liability, or otherwise, and even if we have been advised of the possibility of such damages. If you are dissatisfied with any portion of the Site or with this Disclaimer, your sole and exclusive remedy is to discontinue using the Site and our services. In jurisdictions that do not allow the exclusion or limitation of liability for consequential or incidental damages, our liability is limited to the fullest extent permitted by law.</p>
+
+            <h2>5. No Warranty — “As Is” and “As Available”</h2>
+            <p>All Content, services, and materials provided by EvergreenEdgeServices are furnished “as is” and “as available” without any warranties of any kind, either express or implied. We expressly disclaim all warranties, including but not limited to implied warranties of merchantability, fitness for a particular purpose, title, and non-infringement. We do not warrant that the Site or any services will be uninterrupted, secure, error-free, or free from viruses or other harmful components. We do not warrant that any defects will be corrected or that the Site will meet your requirements. We make no warranty regarding the accuracy, timeliness, usefulness, completeness, or reliability of any information obtained through the Site or our services. The entire risk arising out of your use of the Site and our services remains with you. We do not endorse, verify, or guarantee the accuracy of any information provided by third-party users or content contributors.</p>
+
+            <h2>6. Professional Consultation and Client Responsibility</h2>
+            <p>While EvergreenEdgeServices employs skilled horticulturalists, designers, and technicians, the ultimate responsibility for the safety, feasibility, and compliance of any landscape project rests with the client. It is your responsibility to:</p>
+            <ul>
+                <li>Obtain all necessary permits, approvals, and inspections from local authorities and homeowners’ associations (HOAs) prior to commencing any work.</li>
+                <li>Verify and comply with all applicable building codes, zoning regulations, and environmental laws.</li>
+                <li>Conduct due diligence regarding underground utilities, easements, and property boundaries.</li>
+                <li>Engage qualified professionals (e.g., structural engineers, electricians, plumbers) for any specialized work that falls outside our scope of expertise.</li>
+                <li>Provide accurate and complete information about your property, including any known hazards, soil conditions, or existing infrastructure.</li>
+                <li>Monitor the health of your garden after installation and provide proper care, including watering, fertilizing, and pruning as recommended.</li>
+            </ul>
+            <p>We provide recommendations and guidance, but we are not responsible for any adverse outcomes resulting from your failure to exercise reasonable care or to follow our maintenance instructions. Our team is available to answer questions and provide ongoing support, but we cannot be present on your property at all times. You acknowledge and agree that landscaping involves inherent risks, including injury to persons and damage to property, and you assume full responsibility for all such risks.</p>
+
+            <h2>7. Content Accuracy and Updates</h2>
+            <p>We make every effort to ensure that the Content on our Site is accurate, complete, and current. However, we do not guarantee that the Content is free from errors, omissions, or outdated information. Landscape design, horticultural practices, and environmental conditions evolve over time, and we cannot guarantee that all information is up-to-date. We reserve the right to modify, update, or remove any Content without prior notice. We are not obligated to update or correct any Content, and any reliance on the Content is at your own risk. We strongly recommend that you independently verify any information before acting on it.</p>
+
+            <h2>8. Testimonials and User-Generated Content</h2>
+            <p>Our Site may feature testimonials, reviews, or other user-generated content submitted by clients and third parties. Such testimonials reflect the personal experiences and opinions of those individuals and do not necessarily represent the views of EvergreenEdgeServices. We do not guarantee that any testimonial or user-generated content is accurate, truthful, or reflective of typical results. Individual results may vary, and we are not responsible for any claims made by third-party users. We reserve the right to edit, modify, or remove any user-generated content at our sole discretion, for any reason, without notice.</p>
+
+            <h2>9. Copyright and Intellectual Property</h2>
+            <p>All Content on this Site, including but not limited to text, graphics, logos, images, audio clips, video clips, software, and design elements, is the property of EvergreenEdgeServices or its content suppliers and is protected by United States and international copyright laws. Unauthorized use, reproduction, distribution, or modification of any Content is strictly prohibited without our prior written consent. You may view, download, and print copies of the Content for your personal, non-commercial use only, provided that you do not alter or remove any copyright, trademark, or other proprietary notices. Any other use of the Content is expressly forbidden.</p>
+
+            <h2>10. Governing Law and Dispute Resolution</h2>
+            <p>This Disclaimer and your use of the Site and our services shall be governed by and construed in accordance with the laws of the State of Arizona, without regard to its conflict of law provisions. Any legal suit, action, or proceeding arising out of or related to this Disclaimer or the Site shall be instituted exclusively in the state or federal courts located in Pima County, Arizona. You waive any and all objections to the exercise of jurisdiction over you by such courts and to venue in such courts. Any claim or cause of action you may have with respect to the Site or our services must be commenced within one (1) year after the claim or cause of action arises, or such claim or cause of action shall be forever barred.</p>
+
+            <h2>11. Indemnification</h2>
+            <p>You agree to defend, indemnify, and hold harmless EvergreenEdgeServices, its owners, directors, employees, agents, affiliates, and representatives from and against any and all claims, damages, losses, liabilities, costs, and expenses (including reasonable attorneys’ fees) arising out of or related to:</p>
+            <ul>
+                <li>Your use of the Site or our services;</li>
+                <li>Your violation of this Disclaimer or any other applicable terms;</li>
+                <li>Your violation of any rights of another person or entity;</li>
+                <li>Any negligence, misconduct, or violation of law by you or anyone acting on your behalf;</li>
+                <li>Any claim that your use of the Site or services infringes or violates the intellectual property rights or privacy rights of any third party.</li>
+            </ul>
+            <p>We reserve the right to assume the exclusive defense and control of any matter subject to indemnification by you, and you agree to cooperate with our defense of any such claim. This indemnification obligation survives the termination of this Disclaimer and your use of the Site.</p>
+
+            <h2>12. Severability</h2>
+            <p>If any provision of this Disclaimer is found to be invalid, illegal, or unenforceable, the remaining provisions shall continue in full force and effect, and the invalid, illegal, or unenforceable provision shall be modified or replaced to the extent possible to reflect the original intent of the parties.</p>
+
+            <div class="highlight-box">
+                <strong>Important Note:</strong> This Disclaimer is a vital part of our relationship with you. It is designed to protect both parties by setting clear expectations and limitations. If you have any questions about this Disclaimer, please contact us before using our Site or services.
+            </div>
+
+            <h2>13. Contact Information</h2>
+            <p>If you have any questions, concerns, or comments about this Disclaimer, or if you wish to request further information about our policies, please contact us using the following details:</p>
+            <ul>
+                <li><strong>Email:</strong> legal@evergreenedgeservices.com</li>
+                <li><strong>Postal Mail:</strong> EvergreenEdgeServices, Attn: Legal Department, 404 Desert Bloom Parkway, Suite 100, Tucson, Arizona 85701, USA</li>
+                <li><strong>Phone:</strong> (555) 321-9876</li>
+            </ul>
+            <p>We aim to respond to all inquiries within 10 business days. For urgent matters, please contact us by phone.</p>
+
+            <h2>14. Additional Disclaimers — Environmental &amp; Sustainability Claims</h2>
+            <p>EvergreenEdgeServices is committed to promoting sustainable and environmentally responsible landscaping practices. However, we do not guarantee that any specific environmental outcome, such as water savings, carbon sequestration, or biodiversity increase, will be achieved. The actual performance of any landscape is influenced by many factors, including climate variability, client maintenance, and local conditions. Any statements regarding environmental benefits are based on industry research and our professional experience, but they are not guarantees or warranties. We encourage all clients to engage in ongoing monitoring and adaptive management to optimize the sustainability of their gardens. We also caution that while we strive to use native and drought-tolerant plants, the classification of a species as “native” or “drought-tolerant” may vary depending on the specific microclimate, soil, and water availability.</p>
+
+            <h2>15. No Waiver</h2>
+            <p>Our failure to enforce any right or provision of this Disclaimer shall not be deemed a waiver of such right or provision. Any waiver of any provision of this Disclaimer must be in writing and signed by an authorized representative of EvergreenEdgeServices.</p>
+
+            <h2>16. Entire Agreement</h2>
+            <p>This Disclaimer, together with our Privacy Policy, Terms of Service, and Cookie Policy, constitutes the entire agreement between you and EvergreenEdgeServices regarding your use of the Site and our services. These documents supersede all prior or contemporaneous communications, representations, or agreements, whether oral or written, between you and EvergreenEdgeServices regarding the subject matter hereof.</p>
+
+            <p><strong>Last Updated:</strong> July 23, 2026.</p>
+            <p>Thank you for taking the time to read our Disclaimer. We appreciate your trust and look forward to serving you with integrity and excellence.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="contact-info">
+            <p><strong>EvergreenEdgeServices</strong></p>
+            <p>404 Desert Bloom Parkway, Suite 100</p>
+            <p>Tucson, Arizona 85701</p>
+            <p>Phone: <strong>(555) 321-9876</strong></p>
+        </div>
+        <p>&copy; 2026 EvergreenEdgeServices. All rights reserved. Engineering Water-Wise Oases.</p>
+    </footer>
+
+</body>
+</html>
